@@ -1,0 +1,6 @@
+.env
+.venv/
+.tiktoken_cache/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
