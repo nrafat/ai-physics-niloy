@@ -17,6 +17,8 @@ the absolute and relative discrepancy, and classifies the response as correct,
 approximately correct, or hallucinated. The notebook is self-contained and runs
 top-to-bottom without manual intervention.
 
+**Environment:** Python virtual environment managed with `venv` and `pip` (not conda). Dependencies are pinned in `requirements.txt`.
+
 ---
 
 ### Reproducing the results from scratch
