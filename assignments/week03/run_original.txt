@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week03/ai_generated_oscillator.py", line 36, in <module>
+    main()
+  File "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week03/ai_generated_oscillator.py", line 20, in main
+    states = np.array([harmonic_state(n, x) for n in range(5)])
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week03/ai_generated_oscillator.py", line 13, in harmonic_state
+    herm = special.hermite_poly(n, x)  # BUG 3
+           ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'scipy.special' has no attribute 'hermite_poly'. Did you mean: 'hermitenorm'?
