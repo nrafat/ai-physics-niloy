@@ -1,0 +1,112 @@
+\documentclass[aps,prd,reprint,11pt,nofootinbib]{revtex4-2}
+
+\usepackage{amsmath}
+
+\begin{document}
+
+\title{Retrieval-Augmented Generation over MuPix Sensor Documentation:
+Measuring Accuracy and Source Attribution}
+
+\author{Nafis Niloy}
+\affiliation{PHYS 7440 --- Generative AI in Physics Research}
+\date{\today}
+
+\begin{abstract}
+Large language models answer questions about detector hardware fluently but
+unreliably, fabricating specifications and attributing one chip generation's
+measurements to another. This project builds a retrieval-augmented
+question-answering system over 205 pages of MuPix sensor documentation and
+measures whether retrieval improves answer accuracy and source attribution
+relative to an unaided model, across 50 questions with verified answers.
+\end{abstract}
+
+\maketitle
+
+\section{Research Question}
+
+Does retrieval-augmented generation over 205 pages of MuPix sensor
+documentation improve an LLM's answer accuracy and citation accuracy on
+MuPix10/MuPix11 specifications, relative to the same model without retrieval,
+measured across 50 questions with answers verified against the source
+documents?
+
+MuPix is the HV-MAPS pixel sensor family of the Mu3e
+experiment~\cite{augustin2021}. Successive generations share most of their
+architecture while differing in specific parameters, so an answer can be
+correct for MuPix8 and wrong for MuPix11 while remaining plausible.
+Retrieval-augmented generation~\cite{lewis2020} grounds answers in retrieved
+text and requires each claim to be attributed to a passage. Assignment 4 found
+both failure modes in an unaided model---fabricated MuPix8 specifications, and
+MuPix7's time resolution reported as MuPix8's---and found that retrieval
+declined the first and re-attributed the second. The stake is onboarding: a
+cited answer is useful to a technician looking up a parameter; a confident
+uncited one is worse than nothing.
+
+\section{Proposed Method}
+
+Three stages, in Python 3.12. \textit{Ingestion}: PDFs parsed with
+\texttt{PyMuPDF}, table regions handled separately from flowing text, since
+the specifications of interest sit in tables. Chunks carry metadata for source
+document, page, and chip generation; without that last field, a chunk
+describing MuPix8 as background inside a MuPix10 document is indistinguishable
+from one describing MuPix10 itself. \textit{Retrieval}: chunks embedded with
+\texttt{sentence-transformers} (\texttt{all-MiniLM-L6-v2}), indexed in
+\texttt{faiss-cpu}~\cite{johnson2017}, top-$k$ with $k=3$.
+\textit{Generation}: chunks passed to Claude (\texttt{claude-sonnet-4-5})
+with a prompt requiring a source citation per claim and explicit abstention
+when the context lacks the answer. In Week 8 the retrieval layer becomes an
+MCP server built with the \texttt{mcp} Python SDK, exposing
+\texttt{search\_documentation()} and \texttt{get\_chunk\_context()} with full
+JSON Schema. The baseline is the same model and prompt without retrieval.
+
+\section{Dataset and Evaluation Criteria}
+
+The corpus is three PDFs, 205 pages: Augustin's
+dissertation~\cite{augustin2021} (2021, 151 pp.), the MuPix10
+Documentation~\cite{weber2024} (Mu3e Internal Note 0052, 2024, 37 pp.), and
+the MuPix11 spec-book extract~\cite{mu3especbook} (2024, 17 pp.). The
+dissertation is public through the University of Heidelberg; the technical
+notes are Mu3e collaboration documents, used locally and not redistributed
+with the repository, which holds the code and evaluation set.
+
+Preprocessing faces two difficulties. Specifications live in tables and figure
+captions, where plain text extraction degrades or fails. And the corpus spans
+chip generations---the MuPix11 extract compares itself to MuPix10, the
+MuPix10 note carries MuPix8/9 background---so correct statements about the
+wrong chip are the dominant retrieval hazard.
+
+Four metrics, baseline against retrieval. \textbf{Answer accuracy}: each
+question scored correct / approximately correct / incorrect against a verified
+value. \textbf{Citation accuracy}: whether each cited chunk contains the
+claim; the baseline cannot be scored here, itself a result. \textbf{Retrieval
+precision@3}: fraction of retrieved chunks relevant, separating retrieval from
+reasoning failure. \textbf{Abstention rate}: how often the system declines
+correctly on unanswerable questions.
+
+\section{Timeline (Weeks 7--13)}
+
+\textbf{7}~Ingestion and chunking. \textbf{8}~MCP server, two endpoints with
+error handling. \textbf{9}~Evaluation set, metrics, baseline run.
+\textbf{10}~End-to-end pipeline, latency and cost. \textbf{11}~Failure
+studies, tests, reproducibility audit. \textbf{12}~Peer review and revisions.
+\textbf{13}~Paper, repository, showcase talk. The principal risk is the
+question set: 50 verified answers gates every metric, so it is scheduled early.
+
+{\footnotesize
+\begin{thebibliography}{9}
+\bibitem{augustin2021}
+H.~Augustin, \textit{Development of a novel slow control interface and
+suppression of signal line crosstalk enabling HV-MAPS as sensor technology for
+Mu3e}, Dissertation, Univ. Heidelberg (2021).
+\bibitem{weber2024}
+A.~Weber \textit{et al.}, \textit{MuPix10 Documentation}, Mu3e Note 0052 (2024).
+\bibitem{mu3especbook}
+F.~Wauters, H.~Augustin, \textit{MuPix11 Pixel Sensor}, Mu3e spec book 5.2 (2024).
+\bibitem{lewis2020}
+P.~Lewis \textit{et al.}, arXiv:2005.11401 (2020).
+\bibitem{johnson2017}
+J.~Johnson \textit{et al.}, arXiv:1702.08734 (2017).
+\end{thebibliography}
+}
+
+\end{document}
