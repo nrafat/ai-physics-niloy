@@ -1,0 +1,8 @@
+# The MCP server itself needs only the mcp SDK; retrieval is pure standard library.
+mcp>=1.2.0
+
+# Used by ingest.py to extract text and tables from the source PDFs.
+pymupdf>=1.24.0
+
+# Test suite.
+pytest>=8.0.0

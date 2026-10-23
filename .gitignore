@@ -4,3 +4,8 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Assignment 7: internal source documents and the index derived from them
+assignments/week07/Documentation/
+assignments/week07/index/
+.pytest_cache/
