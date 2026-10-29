@@ -1,0 +1,12 @@
+qid,question,baseline_correct,retrieval_hit,wrong_generation,top_chunk_id,top_chunk_generation
+q01,What is the pixel pitch of MuPix10?,True,True,True,245,MuPix8
+q02,What is the MuPix10 sensor's active area?,True,True,False,71,MuPix10
+q03,What thickness is MuPix10 thinned to for the Mu3e detector?,True,True,False,71,MuPix10
+q04,What is the nominal bias voltage applied to MuPix10?,False,True,False,87,MuPix10
+q05,What time resolution does MuPix10 achieve?,True,True,False,94,MuPix10
+q06,What is the power consumption per unit area of MuPix10?,True,True,False,97,MuPix10
+q07,How many pixel columns and rows does the MuPix10 matrix have?,True,True,False,71,MuPix10
+q08,What is the substrate resistivity used for MuPix10?,False,True,False,66,MuPix10
+q09,What data rate does a single MuPix10 LVDS link run at?,True,True,True,404,MuPix11
+q10,What is the address of the threshold DAC in the MuPix10 configuration registers?,False,False,True,418,MuPix11
+q11,How does the pixel pitch of MuPix11 compare to MuPix10?,False,False,False,181,MuPix10
