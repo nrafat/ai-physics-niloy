@@ -1,0 +1,207 @@
+{
+  "generated_at": "2026-11-04T01:19:40+00:00",
+  "pipeline_module": "data_pipeline_niloy.py",
+  "internal_schema": [
+    "record_id",
+    "text",
+    "source_type",
+    "source_url",
+    "page",
+    "sensor_generation",
+    "kind",
+    "version",
+    "retrieved_at"
+  ],
+  "sentinel_value": "UNKNOWN",
+  "datasets": [
+    {
+      "name": "mupix_pdf_corpus",
+      "source_type": "pdf",
+      "source_url": "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week07/Documentation",
+      "chunk_index": "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week07/index/chunks.jsonl",
+      "accessed_at": "2026-11-04T01:19:39+00:00",
+      "record_count": 430,
+      "files": [
+        {
+          "path": "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week07/Documentation/DissertationAugustin.pdf",
+          "version": "sha256:ad19b58a32a2fbf194a87aae8939943dfe21e20c4353deee17c729374d632f5d"
+        },
+        {
+          "path": "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week07/Documentation/Mu3e-Note-0052-MuPix10_Documentation-1-1.pdf",
+          "version": "sha256:bffbca8eb8842ce35ef67c85a16c14ffd63e9a700bd50096b18eb870169f0946"
+        },
+        {
+          "path": "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week07/Documentation/MuPix11_extract_Heiko_14Nov24.pdf",
+          "version": "sha256:a530d3280a83326e1a9cfd00a61ffdac65461633e84d1540b60f76f3741ee57f"
+        }
+      ],
+      "transformations": [
+        "loaded Week 7 chunk index (chunks.jsonl)",
+        "renamed 'source' -> 'source_url', resolved to absolute path",
+        "added source_type='pdf'",
+        "computed sha256 of each source PDF as 'version'",
+        "inferred sensor_generation from text where absent",
+        "substituted 'UNKNOWN' for missing fields"
+      ]
+    },
+    {
+      "name": "arxiv_abstracts",
+      "source_type": "arxiv",
+      "source_url": "http://export.arxiv.org/api/query",
+      "query": "all:\"Mu3e\" OR all:\"MuPix\" OR all:\"HV-MAPS\"",
+      "max_results": 25,
+      "accessed_at": "2026-11-04T01:19:40+00:00",
+      "served_from_cache": false,
+      "record_count": 25,
+      "transformations": [
+        "fetched Atom XML from the arXiv API with 3-attempt exponential backoff",
+        "parsed <entry> elements; joined title and summary into 'text'",
+        "collapsed whitespace in title and summary",
+        "set page=None (abstracts have no page number)",
+        "extracted arXiv version string from the abs URL as 'version'",
+        "inferred sensor_generation from title+summary",
+        "substituted 'UNKNOWN' for missing fields"
+      ]
+    }
+  ],
+  "missing_field_substitutions": [
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2610.28946v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2608.02740v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2607.03249v2",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2606.24794v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2604.07481v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2603.27359v2",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2603.21414v2",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2603.05360v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2511.08679v2",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2511.05639v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2510.08674v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2505.04764v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2504.14014v3",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2503.07722v3",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2501.15664v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2501.14692v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2501.12184v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2410.13941v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2410.10778v2",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2408.00847v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2401.13538v2",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2312.13346v2",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    },
+    {
+      "field": "sensor_generation",
+      "source_url": "http://arxiv.org/abs/2311.17915v1",
+      "substituted": "UNKNOWN",
+      "logged_at": "2026-11-04T01:19:40+00:00"
+    }
+  ]
+}

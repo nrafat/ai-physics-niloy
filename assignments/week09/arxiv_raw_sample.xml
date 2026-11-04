@@ -1,0 +1,624 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/ysvDcLq2zEQbZI6Nnj8dyyUfqKg</id>
+  <title>arXiv Query: search_query=all:"Mu3e" OR all:"MuPix" OR all:"HV-MAPS"&amp;id_list=&amp;start=0&amp;max_results=25</title>
+  <updated>2026-11-04T01:11:35Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22Mu3e%22+OR+(all:%22MuPix%22+OR+all:%22HV-MAPS%22)&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
+  <opensearch:totalResults>82</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2610.28946v1</id>
+    <title>Simulations of MAPS designs for FCC-ee</title>
+    <updated>2026-10-20T21:47:17Z</updated>
+    <link href="https://arxiv.org/abs/2610.28946v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.28946v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Future electron-positron colliders such as the future circular collider require vertex detectors with excellent spatial resolution and a low material budget. Monolithic active pixel sensors (MAPS) are a leading candidate technology because they integrate the sensing volume and readout electronics within a single thin silicon substrate and can operate at power densities compatible with air cooling. This paper presents the design and optimization of a high-voltage MAPS (HV-MAPS) pixel structure with a thickness of 25 $μ\text{m}$ and a pitch of 50 $μ\text{m}$, developed using TCAD process and device simulations. The implantation energies and doses of the top-side implants are optimized with respect to the maximum electric field, sensor capacitance, and signals induced at each contact by minimum-ionizing particles. The optimized design reaches full depletion at a bias voltage of approximately -3 V and has an estimated breakdown voltage magnitude of 300-390 V. At a bias voltage of -100 V, the simulated charge-collection efficiency is approximately 90% outside the well regions and 80% within them and remains nearly independent of the angle of incidence.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-20T21:47:17Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Danush Shekar</name>
+    </author>
+    <author>
+      <name>Doug Berry</name>
+    </author>
+    <author>
+      <name>Ron Lipton</name>
+    </author>
+    <author>
+      <name>Corrinne Mills</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.02740v1</id>
+    <title>Flavor-violating dark matter at MEG-II and Mu3e</title>
+    <updated>2026-08-03T18:00:05Z</updated>
+    <link href="https://arxiv.org/abs/2608.02740v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.02740v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the potential of high-intensity muon experiments such as MEG~II and Mu3e to uncover dark matter (DM) through the lepton-flavor-violating decay $μ^+\to e^+χ\barχ$. We describe the underlying interactions in terms of dimension-six four-fermion operators and systematically explore all allowed Lorentz structures. We show that precision measurements of the Michel spectrum can probe new-physics scales of ${\cal O}({\rm TeV})$ for DM masses above approximately $1~{\rm MeV}$. For lighter DM, whose signal is confined close to the Michel endpoint, the radiative decay $μ^+\to e^+χ\barχγ$ at MEG~II opens a complementary window, with sensitivity comparable to and, in some regions, stronger than that of the non-radiative channel. Remarkably, for reheating temperatures below the tens-of-MeV scale but above the BBN bound, MEG~II and Mu3e can probe regions in which freeze-in through the very same LFV interactions accounts for the observed DM abundance.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-03T18:00:05Z</published>
+    <arxiv:comment>43 Pages, 9 Figures</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Daniele Barducci</name>
+    </author>
+    <author>
+      <name>Giulio Marino</name>
+    </author>
+    <author>
+      <name>Paolo Panci</name>
+    </author>
+    <author>
+      <name>Robert Ziegler</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.03249v2</id>
+    <title>Probing a 146 GeV cLFV scalar using the LHC and low-energy experiments</title>
+    <updated>2026-08-30T05:44:38Z</updated>
+    <link href="https://arxiv.org/abs/2607.03249v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.03249v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The CMS Collaboration reported a local excess at $146~\mathrm{GeV}$ in the search for the lepton-flavor-violating decay of the Higgs boson and additional Higgs bosons in the $eμ$ final state at $\sqrt{s}= 13~\mathrm{TeV}$. If confirmed, this would constitute a major piece of evidence of charged lepton flavor violation (cLFV). We investigate the compatibility of the claimed signal with the full suite of existing low-energy cLFV constraints in a bottom-up effective description: a single real scalar of mass $146~\mathrm{GeV}$ coupled to gluons and to all charged-lepton bilinears, with seven free parameters that simultaneously control the LHC production cross section, every di-lepton decay channel, and every low-energy cLFV observable. A Bayesian MCMC analysis against $μ-e$ conversion, muonium-antimuonium oscillation, three-lepton and radiative LFV decays, semileptonic $τ$ LFV decays, and LHC di-lepton searches yields a preferred mode with peaked value $Y_{eμ} \sim 10^{-4.09}$, already cut into by the current $μ-e$ conversion limits. The projected sensitivities of Mu2e, COMET, Mu3e, MACE, MEG~II, Belle~II, STCF, and the HL-LHC directly probe the region of coupling space selected by the CMS excess, so the complementarity between high-energy and low-energy cLFV probes will either corroborate or decisively exclude the scalar interpretation of the anomaly within the next decade.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-03T12:05:52Z</published>
+    <arxiv:comment>27 pages, 12 figures</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Christina Gao</name>
+    </author>
+    <author>
+      <name>Lingfeng Li</name>
+    </author>
+    <author>
+      <name>Z. J. Xiong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.24794v1</id>
+    <title>LF-MightyPix: A second HV-MAPS prototype for the {LHCb} Mighty-Tracker</title>
+    <updated>2026-06-23T16:48:12Z</updated>
+    <link href="https://arxiv.org/abs/2606.24794v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.24794v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For the future high-luminosity operation of the LHCb experiment, the downstream tracker will be upgraded to the Mighty-Tracker. A key part of this upgrade is the introduction of silicon pixel detectors, MightyPix, in the central region of the tracker. We have developed MightyPix prototype chips using High-Voltage Monolithic Active Pixel Sensors fabricated in a commercially available CMOS process on high-resistivity wafers. The second prototype chip, LF-MightyPix, is fabricated in the LFoundry 150 nm CMOS process. LF-MightyPix has a chip size of 3.5 mm $\times$ 4.0 mm and a pixel size of 0.1 mm $\times$ 0.1 mm. For each pixel hit, both the time of arrival and the time over threshold are recorded to ensure correct bunch-crossing identification at 40 MHz. The results presented in this paper confirm compatibility with the MightyPix requirements.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-23T16:48:12Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Toko Hirono</name>
+    </author>
+    <author>
+      <name>Sebastian Bachmann</name>
+    </author>
+    <author>
+      <name>Lucas Dittmann</name>
+    </author>
+    <author>
+      <name>Richard Leys</name>
+    </author>
+    <author>
+      <name>Nicolas Striebig</name>
+    </author>
+    <author>
+      <name>Celina Welschoff</name>
+    </author>
+    <author>
+      <name>Hui Zhang</name>
+    </author>
+    <author>
+      <name>Ivan Peric</name>
+    </author>
+    <arxiv:doi>10.1016/j.nima.2026.171834</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.nima.2026.171834" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.24367v1</id>
+    <title>Investigation of the in-pixel response of the Mupix11 monolithic pixel sensor using a microfocus X-ray beam at Diamond Light Source</title>
+    <updated>2026-04-27T12:02:26Z</updated>
+    <link href="https://arxiv.org/abs/2604.24367v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.24367v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>MuPix11 is a High-Voltage Monolithic Active Pixel Sensor (HV-MAPS) developed for the tracking system of the Mu3e experiment. The in-pixel photon response of a MuPix11 sensor thinned to 70 μm was measured using an 8 keV X-ray beam with a 3 μm spot size at the B16 beamline at Diamond Light Source, emulating the passage of a minimum ionising particle (MIP). At nominal operating voltage and threshold, high-resolution scans across the pixel matrix show the detector response to be uniform. In the absence of reverse bias (0 V), the relative sub-pixel response is location-dependent as a reduced detection rate is observed at pixel boundaries.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-27T12:02:26Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>A. S. Rotelli</name>
+    </author>
+    <author>
+      <name>H. Augustin</name>
+    </author>
+    <author>
+      <name>D. Bortoletto</name>
+    </author>
+    <author>
+      <name>A. Brooks</name>
+    </author>
+    <author>
+      <name>M. Grimes</name>
+    </author>
+    <author>
+      <name>A. J. A. Knight</name>
+    </author>
+    <author>
+      <name>M. S. Köppel</name>
+    </author>
+    <author>
+      <name>A. E. McDougall</name>
+    </author>
+    <author>
+      <name>R. Plackett</name>
+    </author>
+    <author>
+      <name>D M S Sultan</name>
+    </author>
+    <author>
+      <name>L. Vigani</name>
+    </author>
+    <author>
+      <name>S. Wood</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.07481v1</id>
+    <title>Axion-like Particles and Lepton Flavor Violation in Muonic Atoms</title>
+    <updated>2026-04-08T18:20:36Z</updated>
+    <link href="https://arxiv.org/abs/2604.07481v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.07481v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We explore the potential of the Mu2e experiment to probe the lepton-flavor-violating process $μ^- e^- \to e^- e^-$ in a muonic atom within a simplified axion-like particle (ALP) framework featuring flavor-violating $e$-$μ$ couplings and a flavor-diagonal pseudoscalar coupling to electrons, which also allows for possible invisible ALP decays into a dark sector. We compute the ALP-mediated contribution to the transition rate and show that, at fixed couplings, the branching ratio increases for lighter mediators and scales as $(Z-1)^3$, favoring heavier nuclei. We compare the model against constraints from $μ\to eγ$, $μ\to 3e$, $μ\to eγγ$, $μ\to e+\mathrm{inv}$, and muonium-antimuonium conversion, as well as from the anomalous magnetic moments of the electron and muon. Additional astrophysical and beam-dump limits on the electron coupling are also discussed. A key result is that $Δa_e$ provides one of the most stringent probes of the parameter space and, in the global scan, excludes the largest fraction of sampled points. After applying the laboratory constraints used in the scan, the viable branching ratio for $μ^- e^- \to e^- e^-$ in aluminum drops to at most $\mathcal{O}(10^{-20})$, while the resonant region $2m_e&lt;m_a&lt;m_μ-m_e$ is much more heavily suppressed. The highest achievable values are closely tied to $\mathcal{B}(μ\to 3e)$ near its current limit, indicating that the upcoming Mu3e experiment will explore the most promising region relevant for this muonic-atom signal. Our analysis shows that, although a light ALP can parametrically enhance $μ^- e^- \to e^- e^-$ at fixed couplings, existing bounds -- especially $Δa_e$, $μ\to 3e$, $μ\to eγ$, and muonium oscillations -- severely limit the observable rate.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-08T18:20:36Z</published>
+    <arxiv:comment>24 pages, 5 captioned figures</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Girish Kumar</name>
+    </author>
+    <author>
+      <name>Alexey A. Petrov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.27359v2</id>
+    <title>Deconstructed Weak Isospin from a Symplectic Symmetry</title>
+    <updated>2026-07-17T12:49:03Z</updated>
+    <link href="https://arxiv.org/abs/2603.27359v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.27359v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Understanding the origin of flavour hierarchies in the Standard Model remains an open problem, motivating extensions with non-trivial flavour symmetries. We unify deconstructed weak isospin $\mathrm{SU}(2)_\mathrm{L}^3$ into an $\mathrm{Sp}(6)_\mathrm{L}$ symmetry at a high scale $v_S$. The three generations of Standard Model (SM) left-handed doublets are unified into a single fundamental representation of $\mathrm{Sp}(6)_\mathrm{L}$. In addition to two BSM triplets from the breaking of $\mathrm{SU}(2)_\mathrm{L}^3$, the enlarged symmetry predicts six additional gauge bosons below the unification scale: three $\mathrm{SU}(2)_\mathrm{L}$ triplets and three singlets, which induce flavour transitions in both the quark and lepton sectors, even in the presence of mass-gauge alignment. We derive updated bounds on the intermediate breaking scale $v_{12}$ of $\mathrm{SU}(2)_\mathrm{L}^3$ in the presence of the unification scale $v_S$, mapping exclusions in the $(v_{12}, r)$ parameter space with $r = v_S^2 / v_{12}^2$. The most stringent constraints arise from precision flavour observables involving first- and second-generation transitions, including neutral meson mixing ($K^0 - \bar{K}^0$, $D^0 - \bar{D}^0$), $μ\to 3e$ and $μ\to e$ conversion in nuclei. These measurements probe scales well beyond direct collider reach and imply $v_{12} \gtrsim 550 ~\mathrm{TeV}$ for small $r \approx 1$, while for $r\gtrsim100$ the bound relaxes to $v_{12} \gtrsim 150~\mathrm{TeV}$, recovering the limits of the $\mathrm{SU}(2)_\mathrm{L}^3$ model. Additionally we include projections from Mu3e and COMET-I and -II experiments which show promising further reach into the parameter space.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-28T18:09:30Z</published>
+    <arxiv:comment>47 pages, 7 figures, 1 table. v2: version accepted by JHEP. Added section 2.6 discussing limitations of the model regarding the rank of the Yukawa matrices; fixed typos</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Alastair Gosnay</name>
+    </author>
+    <author>
+      <name>David J Miller</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.21414v2</id>
+    <title>From Higgs physics to lepton flavour violation: current bounds and future prospects for vector-like lepton models</title>
+    <updated>2026-08-03T23:34:06Z</updated>
+    <link href="https://arxiv.org/abs/2603.21414v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.21414v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a comprehensive phenomenological study of a class of six vector-like lepton models with seesaw-like mass contributions and strong modifications to Higgs and lepton phenomenology. We focus on lepton flavour conserving and violating observables across all lepton generations and collider observables like $Z$ and Higgs decays. In light of the recent progress at the LHC and precision measurements such as muon $g-2$, as well as in anticipation of upcoming experiments like MEGII, Mu2e/COMET, Mu3e, Belle II and at the HL-LHC, we systematically survey the viable parameter space and identify patterns and correlations. The considered class of models gives rise to a rich and testable phenomenology with robust and complementary probes that allow to distinguish between models in the coming experimental era.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-22T21:48:33Z</published>
+    <arxiv:comment>42 pages, 51 figures, published version</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <arxiv:journal_ref>JHEP 07 (2026) 259</arxiv:journal_ref>
+    <author>
+      <name>Gregor Daberstiel</name>
+    </author>
+    <author>
+      <name>Kilian Möhling</name>
+    </author>
+    <author>
+      <name>Dominik Stöckinger</name>
+    </author>
+    <author>
+      <name>Hyejung Stöckinger-Kim</name>
+    </author>
+    <arxiv:doi>10.1007/JHEP07(2026)259</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/JHEP07(2026)259" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.05360v1</id>
+    <title>Lepton mixing and charged lepton flavour violation from inverse seesaw with non-degenerate heavy states</title>
+    <updated>2026-03-05T16:40:59Z</updated>
+    <link href="https://arxiv.org/abs/2603.05360v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.05360v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We analyse an inverse seesaw scenario with 3+3 gauge singlets. The flavour structure is determined by a flavour symmetry, Delta (3 n^2) or Delta (6 n^2), n integer, and CP and their residual groups among charged leptons and the neutral states. For the latter, the Dirac mass matrix of the gauge singlets carries all non-trivial flavour structure. Consequently, the heavy sterile states form three pseudo-Dirac pairs which have in general distinct masses. We discuss the signal strength of different charged lepton flavour violating processes. Ensuring that the lepton mixing angles can be accommodated at the 3 sigma level or better, we find that the current bounds on the branching ratios of mu -&gt; e gamma, mu -&gt; 3 e, tau -&gt; l gamma and tau -&gt; 3 l, l=e, mu, as well as the rate of mu-e conversion in nuclei do not strongly constrain the considered parameter space, while the limits expected from the upcoming experiments Mu3E, COMET and Mu2e will have a relevant impact.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-05T16:40:59Z</published>
+    <arxiv:comment>1+27 pages, 13 figures</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>F. P. Di Meglio</name>
+    </author>
+    <author>
+      <name>C. Hagedorn</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.08679v2</id>
+    <title>Hunting for Neutrino Texture Zeros with Muon and Tau Flavor Violation</title>
+    <updated>2026-04-13T10:35:02Z</updated>
+    <link href="https://arxiv.org/abs/2511.08679v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.08679v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We revisit the minimal type II seesaw mechanism generating the Majorana neutrino mass matrix $M^ν$, under the assumption that two entries of $M^ν$ vanish. Such flavor structures are known as two-zero textures. Processes with charged lepton flavor violation (CLFV), absent in the Standard Model (SM), can have sizable rates in this framework and are directly linked to the flavor structure of $M^ν$. For each allowed two-zero texture, we quantify the predicted correlations among various CLFV observables using current neutrino oscillation data and show that they lead to distinctive patterns of CLFV processes that could be discriminated between at running and upcoming experiments. In addition, together with information from colliders, the sensitivity of these correlations to renormalization group (RG) effects could shed light on the potentially ultra-high scale where new dynamics (e.g. some underlying flavor symmetry) give rise to the two-zero texture. Furthermore, we find that certain zero textures, although not third-generation specific, can suppress $μ\to e$ transitions while allowing the rate of the process $τ\to \barμee$ to be within the future experimental sensitivity, even when the RG evolution is taken into account. The lowest possible cut-off scale of the effective theory, constructed by treating the two-zero flavor structure of $M^ν$ as a CLFV spurion, can therefore reach $5-6$ TeV. Our results provide further motivation for searches for $τ$ CLFV at Belle II, as probes of new physics complementary to MEG II and the upcoming Mu3e, COMET, and Mu2e experiments, as well as for collider searches for doubly charged scalar bosons.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-11T19:00:02Z</published>
+    <arxiv:comment>33 pages, 6 figures; v2: explanations and references added, typos corrected; version to be published in JHEP</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <arxiv:journal_ref>JHEP 05 (2026) 188</arxiv:journal_ref>
+    <author>
+      <name>Lorenzo Calibbi</name>
+    </author>
+    <author>
+      <name>Xiyuan Gao</name>
+    </author>
+    <author>
+      <name>Man Yuan</name>
+    </author>
+    <arxiv:doi>10.1007/JHEP05(2026)188</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/JHEP05(2026)188" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.05639v1</id>
+    <title>Performance of the AstroPix Prototype Module for the Barrel Imaging Calorimeter at the ePIC Detector and in Space-Based Payloads</title>
+    <updated>2025-11-07T16:13:45Z</updated>
+    <link href="https://arxiv.org/abs/2511.05639v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.05639v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>AstroPix is a high-voltage CMOS (HV-CMOS) monolithic active pixel sensor originally developed to enable precision gamma-ray imaging and spectroscopy in the medium-energy regime (approximately 100 keV-100 MeV) based on the groundwork laid by ATLASpix and MuPix. It features a 500 um pixel pitch, in-pixel amplification and digitization, and low power consumption (around 3-4 mW/cm^2), making it scalable for large-area, multilayer telescope detector planes. The detectors have a designed dynamic range of 25 keV to 700 keV.
+  With these features, AstroPix meets the requirements of future space-based high-energy telescopes and the imaging layers of the Barrel Imaging Calorimeter (BIC) in the Electron-Proton/Ion Collider (ePIC) detector at the future Electron-Ion Collider (EIC). For the space-based payload, AstroPix is being integrated into sounding rocket and balloon payloads to demonstrate the technical readiness of the devices. For BIC, AstroPix-based imaging layers interleaved within the lead/scintillating-fiber (Pb/SciFi) sampling calorimeter provide granular shower imaging, enabling key performance features such as electron/pion or gamma/neutral-pion separation.
+  As part of the ongoing detector R&amp;D efforts, we have been testing various AstroPix v3 configurations: the single chip, a quad-chip assembly, a three-layer stack of quad chips, and a nine-chip module that represents the smallest prototype unit of the BIC imaging layer. This presentation will highlight recent performance test results from these AstroPix detector configurations.</summary>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-07T16:13:45Z</published>
+    <arxiv:comment>8 pages, 8 figures, VERTEX2025</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.IM"/>
+    <arxiv:journal_ref>JINST 20 (2025) C12031</arxiv:journal_ref>
+    <author>
+      <name>Bobae Kim</name>
+    </author>
+    <author>
+      <name>Regina Caputo</name>
+    </author>
+    <author>
+      <name>Manoj Jadhav</name>
+    </author>
+    <author>
+      <name>Sylvester Joosten</name>
+    </author>
+    <author>
+      <name>Adrien Laviron</name>
+    </author>
+    <author>
+      <name>Richard Leys</name>
+    </author>
+    <author>
+      <name>Jessica Metcalfe</name>
+    </author>
+    <author>
+      <name>Nicolas Striebig</name>
+    </author>
+    <author>
+      <name>Daniel Violette</name>
+    </author>
+    <author>
+      <name>Maria Żurek</name>
+    </author>
+    <arxiv:doi>10.22323/1.513.0031</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.22323/1.513.0031" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.08674v1</id>
+    <title>Expanding the Landscape of Exotic Muon Decays</title>
+    <updated>2025-10-09T18:00:00Z</updated>
+    <link href="https://arxiv.org/abs/2510.08674v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.08674v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We chart new-physics models that produce exotic, high-multiplicity muon decays featuring prompt or displaced $e^+e^-$ pairs and/or photons, with or without missing energy, such as $μ\to 5e$, $μ\to 7e$, etc. Starting from an effective-field-theory perspective, we estimate the reach on the ultraviolet scale and identify conditions under which lower-multiplicity modes are suppressed or occur at comparable rates. We then construct explicit realizations in minimal dark-sector models with light, feebly interacting particles, such as flavor-protected scalars, dark photons, inelastic dark matter, and axion-like particles. The predicted novel signatures can be probed at MEG II and Mu3e, as well as during calibration runs of COMET and Mu2e. A future discovery would provide valuable insights into short-distance dynamics and the mechanism of lepton-flavor symmetry breaking.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-09T18:00:00Z</published>
+    <arxiv:comment>20 pages, 10 figures, 4 tables</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Admir Greljo</name>
+    </author>
+    <author>
+      <name>Ajdin Palavrić</name>
+    </author>
+    <author>
+      <name>Mirsad Tunja</name>
+    </author>
+    <author>
+      <name>Jure Zupan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.04764v1</id>
+    <title>Charged Lepton Flavor Violating Experiments with Muons</title>
+    <updated>2025-05-07T19:43:07Z</updated>
+    <link href="https://arxiv.org/abs/2505.04764v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.04764v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on the status of charged lepton flavor violating (CLFV) experiments with muons. We focus on the three "golden channels": $μ^{+} \rightarrow e^{+} γ$, $μ^{+} \rightarrow e^{+} e^{-} e^{+}$ and $μ^{-} N \rightarrow e^{-} N$. The collection of upcoming experiments aim for sensitivity improvements up to $10^{4}$ with respect to previous searches. The MEG II experiment, searching for $μ^{+} \rightarrow e^{+} γ$, is currently in its 4th year of physics data-taking with a published result from its first year of data. The Mu3e experiment is an upcoming experiment searching for $μ^{+} \rightarrow e^{+} e^{-} e^{+}$ with plans of physics data-taking as soon as 2025. The Mu2e and COMET experiments are upcoming searches for $μ^{-} N \rightarrow e^{-} N$ with the goal of physics data-taking starting in 2027 and 2026 respectively. This proceeding summarizes the signal signature, expected background, resolutions, and timelines for the mentioned searches.</summary>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-07T19:43:07Z</published>
+    <arxiv:comment>Proceedings for the 29th International Symposium on Particles, String and Cosmology (PASCOS 2024)</arxiv:comment>
+    <arxiv:primary_category term="hep-ex"/>
+    <author>
+      <name>Dylan Palo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.14014v3</id>
+    <title>Hunting for a 17 MeV particle coupled to electrons</title>
+    <updated>2025-10-30T16:11:38Z</updated>
+    <link href="https://arxiv.org/abs/2504.14014v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.14014v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We discuss a set of precision observables that can probe the existence of a light particle $X$ coupled to electrons in the mass range of 1-100 MeV. As a case study, we consider the recent excess of $e^+e^-$ final-state events at $\sqrt{s} = 16.9$ MeV reported by the PADME collaboration. Interestingly, this mass is tantalizingly close to the invariant mass at which anomalous $e^+e^-$ pair production has previously been observed in nuclear transitions from excited to ground states by the ATOMKI collaboration. For the scenario in which the new particle has a vector coupling to electrons, we show that the PADME excess is already in tension with constraints from the anomalous magnetic moment of the electron. Further improvements in the measurement of the electron $g$-2, together with upcoming results from PIONEER (searching for $π^+\to e^+ νX$) and Mu3e (searching for $μ^+ \to e^+ \barν_μν_e X$), are expected to definitively probe this scenario in the near future. We also explore alternative possibilities where the new particle has scalar, pseudoscalar, or axial-vector couplings.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-18T18:07:10Z</published>
+    <arxiv:comment>6 pages, v3: Improved discussion regarding weak-conserving couplings. Version published in Nuclear Physics B</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Luca Di Luzio</name>
+    </author>
+    <author>
+      <name>Paride Paradisi</name>
+    </author>
+    <author>
+      <name>Nudzeim Selimovic</name>
+    </author>
+    <arxiv:doi>10.1016/j.nuclphysb.2025.117177</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.nuclphysb.2025.117177" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.07722v3</id>
+    <title>Direct Detection of Ultralight Dark Matter via Charged Lepton Flavor Violation</title>
+    <updated>2026-06-26T18:28:26Z</updated>
+    <link href="https://arxiv.org/abs/2503.07722v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.07722v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose a dark matter direct-detection strategy using charged particle decays at accelerator-based experiments. If ultralight $(m_φ\ll \text{eV})$ dark matter has a misalignment abundance, its local field oscillates in time at a frequency set by its mass. If it also couples to flavor-changing neutral currents, rare exotic decays such as $μ\to e φ'$ and $τ\to e(μ)φ'$ inherit this modulation. Focusing on such charged lepton flavor-violating decays, we show that sufficient event samples can enable detection of ultralight dark matter candidates at Mu3e, Belle-II, and FCC-ee.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-10T18:00:02Z</published>
+    <arxiv:comment>6 pages, 3 figures; 10 pages of Supplemental Material. Published version</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <arxiv:journal_ref>Phys.Rev.Lett. 136 (2026) 25, 251801</arxiv:journal_ref>
+    <author>
+      <name>Innes Bigaran</name>
+    </author>
+    <author>
+      <name>Patrick J. Fox</name>
+    </author>
+    <author>
+      <name>Yann Gouttenoire</name>
+    </author>
+    <author>
+      <name>Roni Harnik</name>
+    </author>
+    <author>
+      <name>Gordan Krnjaic</name>
+    </author>
+    <author>
+      <name>Tony Menzo</name>
+    </author>
+    <author>
+      <name>Jure Zupan</name>
+    </author>
+    <arxiv:doi>10.1103/gvf4-d2b9</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/gvf4-d2b9" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.15664v1</id>
+    <title>The Advanced Muon Facility: a proposed multi-purpose muon facility at Fermilab</title>
+    <updated>2025-01-26T19:54:54Z</updated>
+    <link href="https://arxiv.org/abs/2501.15664v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.15664v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Charged lepton flavor violation (CLFV) is expected in a diverse set of new physics scenarios. The current generation of experiments probe CLFV in the muon sector in three complementary channels: $μ^-N \rightarrow e^- N$ (Mu2e, COMET), $μ^+ \rightarrow e^+ γ$ (MEG-II), and $μ^+ \rightarrow e^+e^+e^-$s (Mu3e). These experiments aim to enhance existing limits by several orders-of-magnitude in the coming decade and offer discovery potential to many new physics models. The proposed Advanced Muon Facility (AMF) would be a multi-purpose muon facility based at Fermilab and introduces an innovative approach based on a muon storage ring to enable a full suite of muon CLFV experiments. AMF would host CLFV experiments with sensitivities orders-of-magnitude beyond the present era. In the event of a signal in these currently planned experiments, AMF would enable additional measurements to elucidate the nature of the new physics observed. The design and R$\&amp;$D for AMF is in its infancy. This article outlines the motivations for AMF, detailing on-going R$\&amp;$D efforts, and highlighting potential synergies with the proposed muon collider.</summary>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-26T19:54:54Z</published>
+    <arxiv:comment>Contribution to the 25th International Workshop on Neutrinos from Accelerators</arxiv:comment>
+    <arxiv:primary_category term="hep-ex"/>
+    <author>
+      <name>Sophie Middleton</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.14692v1</id>
+    <title>Scintillating Fibre Detector for the Mu3e Experiment</title>
+    <updated>2025-01-24T18:05:25Z</updated>
+    <link href="https://arxiv.org/abs/2501.14692v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.14692v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a compact scintillating fibre timing detector developed for the Mu3e experiment. Mu3e is one of the flagship experiments of the Swiss particle physics scene, aiming to search for the charged lepton flavour violating (neutrinoless) muon decay $μ^+ \rightarrow e^+e^-e^+$. Mu3e is planned to start taking data in 2025 at the Paul Scherrer Institute in Switzerland, using the most intense continuous surface muon beam in the world (10$^8$ muons per second).
+  At the University of Geneva, together with partners from ETH Zurich, we are developing a scintillating fibre detector formed by staggering three layers of 250 $μm$ diameter round scintillating fibres. The fibre ribbons are coupled at both ends to multi-channel silicon photo-multiplier arrays, which are read out with the MuTRiG ASIC, specifically developed for this experiment.
+  This presentation is focused on the performances of the scintillating fibre detector, notably on the time resolution around 250 ps, the efficiency greater than 97\% and the spatial resolution of $\sim$ 100 $μm$. In this presentation, we also include the challenges overcome to build this very thin scintillating fibre detector, having a thickness smaller than 0.2\% of the radiation length. Furthermore, we discuss the operation and performance of the MuTRiG ASIC, used for reading out the 3072 channels of the fibre detector.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-24T18:05:25Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Robert Mihai Amarinei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.14667v1</id>
+    <title>The Mu3e Experiment: Status and Short-Term Plans</title>
+    <updated>2025-01-24T17:43:18Z</updated>
+    <link href="https://arxiv.org/abs/2501.14667v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.14667v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mu3e is an experiment currently under construction at the Paul Scherrer Institute in Switzerland, designed to search for the Lepton Flavor Violating (LFV) decay $μ^+ \rightarrow e^+e^-e^+$. In extensions of the Standard Model (SM) that account for neutrino masses, this decay is theoretically allowed but occurs only through extremely rare loop processes, with a predicted branching ratio of approximately $\mathcal{O}(10^{-54})$. Such a small probability implies that any observation of this decay would provide clear evidence for physics beyond the SM.
+  The Mu3e experiment aims to probe the $μ^+ \rightarrow e^+e^-e^+$ decay with a sensitivity of approximately $\mathcal{O}(10^{-15})$ in its Phase-1 and plans to achieve a sensitivity of $\mathcal{O}(10^{-16})$ after future upgrades. To reach its Phase-1 ambitious goals, Mu3e is going to use the most intense continuous muon beam in the world, generating 10$^{8}$ muon stops per second in the target placed at the center of the Mu3e.
+  Mu3e will use three main technologies for particle detection. The tracking will done through ultra-thin (50 - 70 $μm$) pixel detectors based on MuPix11 sensors. These are high-voltage monolithic active pixel sensors (HV-MAPS) with a $\sim$ 23~$μ$m spatial resolution. The timing will be done through scintillating fibres ($\sim$ 250 ps) and tiles ($\sim$ 40 ps), coupled to silicon photomultipliers and read out by MuTRiG3 ASICs. A triggerless DAQ system based on FPGAs will collect data from the detectors, which will then undergo reconstruction in a GPU filter farm. The assembly of the detectors has started, with a detector commissioning beam time planned for 2025. This document reports on the status of the construction, installation, and data-taking plans for the near future.</summary>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-24T17:43:18Z</published>
+    <arxiv:primary_category term="hep-ex"/>
+    <author>
+      <name>Robert Mihai Amarinei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.12184v1</id>
+    <title>Probing Type II Seesaw Leptogenesis Through Lepton Flavor Violation</title>
+    <updated>2025-01-21T14:45:15Z</updated>
+    <link href="https://arxiv.org/abs/2501.12184v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.12184v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Lepton flavor violation (LFV) offers a powerful probe of physics beyond the Standard Model, particularly in models addressing neutrino masses and the baryon asymmetry of the universe. In this study, we investigate LFV processes within the framework of type II seesaw leptogenesis, where the Standard Model is extended by an $SU(2)_L$ triplet Higgs field. We focus on key LFV processes including $μ^+\to e^+γ$, $μ^+ \to e^+e^-e^+$, and $μ\rightarrow e$ conversion in nuclei, deriving stringent constraints on the parameter space from current experimental data. We scan the 3$σ$ range of neutrino oscillation parameters and identify the most conservative bounds consistent with existing measurements. Our results reveal that the MEG experiment currently provides the strongest constraints in the normal ordering (NO) scenario, while the SINDRUM experiment offers comparable sensitivity in the inverted ordering (IO) case. Future experiments, such as MEG II, Mu3e, Mu2e, and COMET, are predicted to significantly improve the sensitivity, testing larger regions of the parameter space. This work underscores the crucial role of LFV experiments in probing type II seesaw leptogenesis, providing an avenue to explore the connections between neutrino mass generation, baryogenesis, and inflation at experimentally accessible energy scales.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-21T14:45:15Z</published>
+    <arxiv:comment>21 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Chengcheng Han</name>
+    </author>
+    <author>
+      <name>Yijun Han</name>
+    </author>
+    <author>
+      <name>Sihui Huang</name>
+    </author>
+    <author>
+      <name>Zhanhong Lei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.13941v1</id>
+    <title>Displaced Searches for Axion-Like Particles and Heavy Neutral Leptons at Mu3e</title>
+    <updated>2024-10-17T18:00:06Z</updated>
+    <link href="https://arxiv.org/abs/2410.13941v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.13941v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present strategies for the Mu3e experiment to search for light, weakly coupled particles produced in rare muon decays, focusing on displaced $e^+e^-$ decays within the hollow target. In most scenarios the backgrounds can be fully suppressed with a suitable set of cuts. We furthermore quantify the interplay between displaced and prompt searches at Mu3e and existing constraints, showing how Mu3e has a unique opportunity to probe unexplored parameter space.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-17T18:00:06Z</published>
+    <arxiv:comment>15 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Simon Knapen</name>
+    </author>
+    <author>
+      <name>Toby Opferkuch</name>
+    </author>
+    <author>
+      <name>Diego Redigolo</name>
+    </author>
+    <author>
+      <name>Michele Tammaro</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.10778v2</id>
+    <title>General Signals for Charged Lepton Flavor Violating Decays</title>
+    <updated>2025-04-10T18:30:14Z</updated>
+    <link href="https://arxiv.org/abs/2410.10778v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.10778v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We explore the most general phenomenology of charged lepton flavor violating (CLFV) decays of muon and tau leptons to the three body final states $(\bar{e}ee, \barμμμ, \bar{e}μμ, \barμμe,\barμee, \bar{e}eμ)$. By constructing a complete basis of operators at each dimension, we derive the most general amplitudes for these decay processes. By considering constraints from unitarity and LEP, we show that operators of mass dimension 6 and 7 are the most likely to be observed in next generation experiments. Focusing on these dimensions, we compute the results of unpolarized (spin-averaged) decays parameterized in terms of the invariant masses of the daughter particles. We also compute the differential decay rates for polarized decays, in anticipation of the experimental search Mu3e, which expects to have a muon beam with $\sim 90\%$ polarization, and the Chiral Belle proposal, which aims to have a $70\%$ polarized electron beam. To determine the extent to which the operators may be distinguished experimentally, we plot the differential distributions for each operator, showing that they leave only a few possible degenerate explanations. Through a statistical analysis, we estimate the number of events needed to break the degeneracies using the angular information. These results are adapted to treat $\ell\to \ell' ν\barν$, where the angular distribution of the outgoing charged lepton has enhanced distinguishing power. With many Standard Model extensions predicting these CLFV decays, these results will better enable upcoming searches to identify and/or constrain physics beyond the Standard Model.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-14T17:49:30Z</published>
+    <arxiv:comment>28 pages, 8 figures. PRD published version. Added statistical analysis (section 6.2, 7.1) quantifying the number of events needed to distinguish individual operators. Added references</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <arxiv:journal_ref>Phys.Rev.D 111 (2025) 7, 075008</arxiv:journal_ref>
+    <author>
+      <name>Spencer Chang</name>
+    </author>
+    <author>
+      <name>Thomas Driscoll</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevD.111.075008</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevD.111.075008" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2408.00847v1</id>
+    <title>Large CP violation in flavor violating muon decays</title>
+    <updated>2024-08-01T18:01:24Z</updated>
+    <link href="https://arxiv.org/abs/2408.00847v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.00847v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We identify new room for CP violation in lepton flavor violating observables not bound by the electric dipole moment of leptons. By focusing on new physics in the muon-electron sector, we show that CP violation can make its first appearance in lepton flavor violating muon decays rather than in the electric dipole moment of the electron, further motivating the experimental program of Mu3e. We tackle this issue by performing the full one-loop running and matching from the low energy observables at the muon scale, including the T-odd asymmetry in $μ\to3e$ decays, to the Standard Model effective field theory above the electroweak scale. We then sketch a simple UV model that can give rise to these patterns.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-01T18:01:24Z</published>
+    <arxiv:comment>7 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Diego Redigolo</name>
+    </author>
+    <author>
+      <name>Michele Tammaro</name>
+    </author>
+    <author>
+      <name>Andrea Tesi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.13538v2</id>
+    <title>Vertex Fitting In Low-Material Budget Pixel Detectors</title>
+    <updated>2024-04-29T06:44:18Z</updated>
+    <link href="https://arxiv.org/abs/2401.13538v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2401.13538v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper provides a detailed description of a vertex fitting algorithm designed for precision measurements in low-energy particle physics experiments. An accurate reconstruction of low-momentum trajectories is facilitated by reducing the material budget of the detector to a few per mill of the radiation length. This decreases the multiple scattering experienced by particles within the detector, thereby enhancing vertex fitting accuracy. However, in the case of light detection systems, the intrinsic spatial resolution of the sensors imposes further constraints on the final vertex resolution that require careful consideration. The algorithm developed in this study addresses both multiple scattering and spatial resolution aspects in the context of vertex fitting, specifically tailored for light pixel detectors. Furthermore, this works presents a detailed examination of the vertex reconstruction within the low-material budget pixel detector of the Mu3e experiment.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-01-24T15:50:20Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Andrea Loreti</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.13346v2</id>
+    <title>Phenomenology of a Deconstructed Electroweak Force</title>
+    <updated>2024-04-11T10:32:46Z</updated>
+    <link href="https://arxiv.org/abs/2312.13346v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.13346v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study an effective theory of flavour in which the $SU(2)_L$ interaction is `flavour-deconstructed' near the TeV scale. This arises, for example, in UV models that unify all three generations of left-handed fermions via an $Sp(6)_L$ symmetry. Flavour-universality of the electroweak force emerges accidentally (but naturally) from breaking the $\prod_{i=1}^3 SU(2)_{L,i}$ gauge group to its diagonal subgroup, delivering hierarchical fermion masses and left-handed mixing angles in the process. The heavy gauge bosons transform as two $SU(2)_L$ triplets that mediate new flavour non-universal forces. The lighter of these couples universally to the light generations, allowing consistency with flavour bounds even for a TeV scale mass. Constraints from flavour, high mass LHC searches, and electroweak precision are then highly complementary, excluding masses below 9 TeV. The heavier triplet must instead be hundreds of TeV to be consistent with meson mixing constraints. Because only the lighter triplet couples to the Higgs, we find radiative Higgs mass corrections of a few hundred GeV, meaning this model of flavour is arguably natural. The natural region will, however, be almost completely covered by the planned electroweak programme at FCC-ee. On shorter timescales, significant parameter space will be explored by the High-Luminosity LHC measurements at high-$p_T$, and upcoming lepton flavour violation experiments, principally Mu3e.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-20T19:00:01Z</published>
+    <arxiv:comment>50 pages. v2: version accepted in JHEP. Changed plot ranges to remove physically equivalent regions; added more details on some electroweak observables; fixed typos</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Joe Davighi</name>
+    </author>
+    <author>
+      <name>Alastair Gosnay</name>
+    </author>
+    <author>
+      <name>David J Miller</name>
+    </author>
+    <author>
+      <name>Sophie Renner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.17915v1</id>
+    <title>A Robust Search for Lepton Flavour Violating Axions at Mu3e</title>
+    <updated>2023-11-29T18:59:05Z</updated>
+    <link href="https://arxiv.org/abs/2311.17915v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.17915v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose a search at Mu3e for lepton flavor violating axion(-like) particles in $μ\to 3e + a$ decays. By requiring an additional $e^+e^-$ pair from internal conversion, one can circumvent the calibration challenges which plague the $μ\to e+a$ channel for axions lighter than 20 MeV. Crucially, the corresponding reduction in signal rate is to a large extent compensated for by Mu3e's ability to resolve highly collimated tracks. For phase I of Mu3e, we project a sensitivity to decay constants as high as $6\times 10^9$ GeV which probes uncharted parameter space in scenarios of axion dark matter. The sensitivity to axions which couple primarily to right-handed leptons can be further improved by leveraging the polarisation of the muon beam.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-29T18:59:05Z</published>
+    <arxiv:comment>5 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Simon Knapen</name>
+    </author>
+    <author>
+      <name>Kevin Langhoff</name>
+    </author>
+    <author>
+      <name>Toby Opferkuch</name>
+    </author>
+    <author>
+      <name>Diego Redigolo</name>
+    </author>
+  </entry>
+</feed>

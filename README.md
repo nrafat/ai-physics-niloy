@@ -169,3 +169,163 @@ several of which originated in AI-suggested code — and to help structure the
 discrepancy audit. All code was executed and verified locally, the SIMBAD
 cross-check was performed by hand against the web interface, and the physical
 interpretation in §7 is my own.
+---
+
+## Assignment 9 — Project Data Pipeline
+
+### What this pipeline does
+
+`assignments/week09/data_pipeline_niloy.py` is the data ingestion layer of the
+MuPix documentation assistant. It fetches from two sources, normalizes both into
+a single internal schema, and caches the result in SQLite so that repeated runs
+issue no redundant API calls.
+
+**Source 1 — local PDF corpus.** The Week 7 chunk index built from the MuPix/Mu3e
+documentation PDFs (`assignments/week07/index/chunks.jsonl`, 430 chunks). Each
+source PDF is hashed with SHA-256 and the digest recorded as that record's
+version.
+
+**Source 2 — arXiv API.** Abstracts of Mu3e / MuPix / HV-MAPS papers, fetched over
+HTTP from `http://export.arxiv.org/api/query` (25 entries). The arXiv version
+string (`v1`, `v2`, …) is recorded as the record's version.
+
+Every cached record carries the same nine fields regardless of origin:
+`record_id`, `text`, `source_type`, `source_url`, `page`, `sensor_generation`,
+`kind`, `version`, `retrieved_at`. Fields that do not apply to a source are
+explicit — `page` is NULL for abstracts — rather than absent.
+
+**Environment:** Python virtual environment managed with `venv` and `pip` (not
+conda). Dependencies are pinned in `requirements.txt`.
+
+### Running the pipeline end to end
+
+From a fresh clone:
+
+1. **Clone and enter the repository**
+   ```bash
+   git clone https://github.com/nrafat/ai-physics-niloy.git
+   cd ai-physics-niloy
+   ```
+
+2. **Create and activate a virtual environment**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Run the pipeline**
+   ```bash
+   cd assignments/week09
+   python data_pipeline_niloy.py
+   ```
+
+   On the first run this contacts the arXiv API and writes three files into
+   `assignments/week09/`:
+
+   | File | Contents |
+   |---|---|
+   | `cache_niloy.sqlite` | 455 normalized records (430 pdf + 25 arxiv) |
+   | `arxiv_raw_sample.xml` | the verbatim Atom XML of the API response |
+   | `provenance_niloy.json` | per-dataset provenance and the substitution log |
+
+   Running it again serves arXiv from the cache and makes no network call. To
+   force a re-fetch:
+
+   ```bash
+   python data_pipeline_niloy.py --refresh
+   ```
+
+   No API key is required; the arXiv API is open. No credentials of any kind are
+   read or committed by this pipeline.
+
+5. **Run the analysis notebook**
+
+   Open `assignments/week09/lab_notebook_niloy.ipynb`, select the `.venv`
+   interpreter as the kernel, and run all cells top to bottom. It reads the cache
+   written in step 4 together with the Week 8 baseline in
+   `assignments/week08/`, and writes two figures, `comparison_niloy.png` and
+   `rank_comparison_niloy.png`.
+
+### Error handling
+
+Two failure modes are handled, as required by the assignment.
+
+**API timeout or rate limit.** `fetch_arxiv_raw` is wrapped in a `tenacity` retry
+decorator: three attempts, exponential backoff (2s, 4s, 8s, capped at 30s),
+re-raising after the final failure. arXiv signals both timeouts and rate limiting
+at the network layer, so one policy covers both.
+
+**Missing or null fields.** `coalesce` logs any missing field together with the
+source URL it came from, substitutes the documented sentinel `UNKNOWN`, and
+returns rather than raising. Every substitution is written into
+`provenance_niloy.json`. On the recorded run there were 23, all of them
+`sensor_generation` on arXiv abstracts — 92% of the arXiv material names no
+specific sensor generation.
+
+Note that a cache-hit run performs no parsing and therefore logs no
+substitutions. The provenance writer carries the previous run's log forward in
+that case, so the record reflects what ingestion actually did rather than being
+reset to zero by a cached re-run.
+
+### Results
+
+The notebook compares retrieval over the pipeline's cache against the Week 8
+baseline, using the same BM25 implementation imported unchanged from the Week 7
+MCP server, so that corpus composition is the only variable. Scored at top-5 on
+10 questions:
+
+| Condition | Hit rate |
+|---|---|
+| Week 8 baseline (recorded) | 90% |
+| PDF only, via this pipeline | 90% |
+| Full pipeline (PDF + arXiv) | 90% |
+
+The middle row is a control: it confirms that ingestion, normalization, caching
+and chunk-id adaptation preserve the baseline's behaviour exactly.
+
+Hit rate alone understates what the second source did. Gold-chunk rank fell for
+three questions (q01, q03, q09), rose for none, and was unchanged for seven;
+mean gold rank moved from 2.30 to 2.60. The displacement is uniformly one rank
+and never crosses the top-5 threshold, which is why the binary metric shows no
+change. The effect is small but one-directional.
+
+### Known limitations
+
+- **The cut-off is load-bearing.** At top-3 the same comparison shows q09
+  dropping out entirely. Only top-5 reproduces the Week 8 recorded rate, which is
+  how that cut-off was identified (Cell 24 of the notebook). Any figure quoted
+  from this work must state its `k`.
+- **q11 is excluded from scoring.** Its answer-key entry names two pieces of gold
+  evidence (`71;MuPix11 Table 5.2`) and the single-gold hit metric cannot score
+  it. It is also the only cross-generation comparison question in the set —
+  precisely the kind the arXiv source might help with — so excluding it biases
+  this test against finding a benefit.
+- **The evaluation set cannot demonstrate a benefit from source 2.** All ten
+  scored questions ask about MuPix10 specifics documented in the local PDFs. No
+  question requires external literature, so no gain from arXiv was possible even
+  in principle.
+- **q10 fails under every condition.** It asks for a threshold-DAC register
+  address; BM25 scores on term overlap, and a numeric register address shares
+  almost no discriminating terms with the chunk containing it. The failure is in
+  the ranking method, not in corpus coverage.
+- **Sensor-generation tags are not trustworthy.** No PDF chunk required a
+  sentinel because the Week 7 ingester assigns a document-level default to every
+  chunk, including front matter — chunk `id 0` is a dissertation title page
+  tagged `MuPix10`. Retrieval filtered by `sensor_generation` inherits this.
+- **Abstracts retain LaTeX markup.** arXiv summaries arrive containing fragments
+  such as `$\mu\text{m}$`. BM25 tokenization discards them, but any future
+  generation step over these records would see the markup.
+
+### AI assistance acknowledgement
+
+Claude (Anthropic) was used in this assignment to draft `data_pipeline_niloy.py`
+and the structure of `lab_notebook_niloy.ipynb`, and to diagnose the top-3/top-5
+discrepancy between this week's control condition and the Week 8 recorded hit
+rate. All code was executed and verified locally against the real corpus and the
+Week 8 answer key; the exclusion of q11, the choice of cut-off, and the
+interpretation of the rank results are the author's own.
