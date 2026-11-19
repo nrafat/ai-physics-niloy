@@ -2,7 +2,7 @@
 <feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
   <id>https://arxiv.org/api/ysvDcLq2zEQbZI6Nnj8dyyUfqKg</id>
   <title>arXiv Query: search_query=all:"Mu3e" OR all:"MuPix" OR all:"HV-MAPS"&amp;id_list=&amp;start=0&amp;max_results=25</title>
-  <updated>2026-11-04T01:11:35Z</updated>
+  <updated>2026-11-19T17:33:09Z</updated>
   <link href="https://arxiv.org/api/query?search_query=all:%22Mu3e%22+OR+(all:%22MuPix%22+OR+all:%22HV-MAPS%22)&amp;start=0&amp;max_results=25&amp;id_list=" type="application/atom+xml"/>
   <opensearch:itemsPerPage>25</opensearch:itemsPerPage>
   <opensearch:totalResults>82</opensearch:totalResults>
@@ -282,7 +282,6 @@
     <published>2025-11-07T16:13:45Z</published>
     <arxiv:comment>8 pages, 8 figures, VERTEX2025</arxiv:comment>
     <arxiv:primary_category term="astro-ph.IM"/>
-    <arxiv:journal_ref>JINST 20 (2025) C12031</arxiv:journal_ref>
     <author>
       <name>Bobae Kim</name>
     </author>

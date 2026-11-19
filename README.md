@@ -329,3 +329,127 @@ discrepancy between this week's control condition and the Week 8 recorded hit
 rate. All code was executed and verified locally against the real corpus and the
 Week 8 answer key; the exclusion of q11, the choice of cut-off, and the
 interpretation of the rank results are the author's own.
+
+---
+
+## Assignment 10 — Observability and Reproducibility
+
+### What this adds
+
+Up to Assignment 9 the pipeline ran and produced answers, but a run left no
+durable record of what it actually did. This assignment instruments it: every
+tool call now emits a structured JSON log entry, every source of randomness is
+pinned and documented, a reproducibility defect that had been present since
+Week 9 was found and fixed, and the project's key result is committed with a
+one-command way to regenerate it.
+
+**Structured logging.** `assignments/week09/obs_niloy.py` provides a
+`JSONFormatter` and a `@logged_tool` decorator. Five functions in the pipeline
+are instrumented as tool calls: `load_pdf_chunks`, `fetch_arxiv_raw`,
+`parse_arxiv`, `write_records` and `load_cached`. Each call writes one JSON
+object per line containing `timestamp`, `tool`, `arguments`, `output_summary`,
+`elapsed_ms` and `status`. Arguments are sanitized before logging — any argument
+whose name looks like a credential (`api_key`, `token`, `secret`) or whose value
+matches a known credential shape is replaced with `<redacted>`. Large values are
+summarized rather than dumped: strings are truncated to 200 characters, and
+lists of records are reduced to their length and field names, so a log line stays
+readable.
+
+Logs are appended to `assignments/week10/logs/pipeline_run.jsonl`. A reader can
+reconstruct a full execution from that file without running anything:
+
+```json
+{"timestamp": "2026-11-19T17:33:09.970765+00:00", "level": "INFO",
+ "logger": "__main__", "message": "tool call: fetch_arxiv_raw",
+ "tool": "fetch_arxiv_raw", "arguments": {},
+ "output_summary": "<?xml version='1.0' encoding='UTF-8'?>... [53544 chars total]",
+ "elapsed_ms": 1296.83, "status": "success"}
+```
+
+**A note on `python-json-logger`.** The assignment names this package and it is
+installed and pinned in `requirements.txt`. The formatter actually in use is the
+hand-written `JSONFormatter` in `obs_niloy.py`, which emits the same
+one-object-per-line format but allows the argument redaction and output
+summarization described above to be controlled directly. This was a deliberate
+choice, not an oversight.
+
+**Seeds and reproducibility.** `set_seeds()` pins `numpy.random` and Python's
+`random` to 42 before any pipeline work begins, and logs that it did so. The
+full inventory of randomness — including the parts a seed cannot control, such
+as the live arXiv API — is documented in `REPRODUCIBILITY.md` at the repository
+root.
+
+**The bug.** `BUG_LOG.md` documents BUG-001: two runs over unchanged sources
+produced different output files, because `INSERT OR REPLACE` rewrote
+`retrieved_at` on all 430 cached records every run, and `generated_at` in the
+provenance file was stamped with the wall clock unconditionally. Nothing ever
+raised an error and every console signal was identical between runs; only
+hashing the artifacts exposed it. Both causes are fixed and the write-up includes
+the before-and-after hashes.
+
+### Reproducing the key result
+
+From a fresh clone, after steps 1–3 of the Assignment 9 instructions above:
+
+```bash
+make result
+```
+
+This runs the pipeline (served from the committed cache, so no network call) and
+executes the Week 9 lab notebook in place, regenerating both figures. The key
+result is:
+
+**`assignments/week09/rank_comparison_niloy.png`** — the rank of each question's
+gold chunk with and without arXiv abstracts in the corpus. This is the project's
+most important quantitative output so far because it shows an effect the hit-rate
+metric cannot see: adding the second source pushed gold chunks down one rank for
+three questions (q01, q03, q09), improved none, and left seven unchanged, moving
+mean gold rank from 2.30 to 2.60. Measured at top-5 the hit rate is 90% in every
+condition, so a binary metric reports "no change" for a change that is real and
+one-directional.
+
+The log file from the run that produced it is committed at
+`assignments/week10/logs/pipeline_run.jsonl`.
+
+To verify that the pipeline is reproducible:
+
+```bash
+make verify-reproducible
+```
+
+This runs the pipeline twice and compares MD5 hashes of `provenance_niloy.json`
+and `cache_niloy.sqlite`. Both must match across the two runs. `make help` lists
+the remaining targets.
+
+### Known limitations
+
+- **The log file accumulates.** It is opened in append mode, so it holds every
+  run rather than only the most recent one. This is intended — the committed log
+  shows both a cache-served run and a `--refresh` run, which together exercise
+  all five instrumented tools — but a reader looking for a single run must select
+  by timestamp. `make clean-logs` removes it.
+- **A cache-served run logs three tools, not five.** `fetch_arxiv_raw` and
+  `parse_arxiv` only execute when the cache is cold or `--refresh` is passed.
+  This is correct behaviour, but it means "every tool call is logged" is a claim
+  about calls that happen, not about the five decorated functions appearing in
+  every run.
+- **`elapsed_ms` on `fetch_arxiv_raw` includes retry backoff.** The decorator
+  wraps the `tenacity` retry, so one log entry covers the whole retry sequence.
+  A run that retried twice reports the total wall time including waits, not the
+  duration of the successful attempt.
+- **Timestamps in the log are genuinely non-reproducible** and are excluded from
+  the byte-identity check, as documented in `REPRODUCIBILITY.md` §3.2.
+- **The seeds are currently inert.** No sampling occurs in the ingestion path, so
+  pinning them changes nothing today. They are set against the point at which a
+  generation or sampling step is added.
+
+### AI assistance acknowledgement
+
+Claude (Anthropic) was used in this assignment to draft `obs_niloy.py`, to add
+the decorators and seeding to `data_pipeline_niloy.py`, and to draft
+`BUG_LOG.md`, `REPRODUCIBILITY.md` and the `Makefile`. BUG-001 was located by
+hashing the pipeline's output artifacts across consecutive runs at Claude's
+suggestion after an earlier hypothesis about the substitution log proved wrong;
+the diagnosis of both causes and the upsert fix were developed in that
+conversation. All code was executed and verified locally, and the
+reproducibility verification was run by hand before being written up.

@@ -1,4 +1,4 @@
-"""Data ingestion layer for the MuPix documentation assistant (PHYS 7440, Assignment 9).
+"""Data ingestion layer for the MuPix documentation assistant (PHYS 7440, Assignments 9-10).
 
 This module fetches from two external sources, normalizes both into a single
 internal record schema, and caches the result in a local SQLite database so that
@@ -33,6 +33,16 @@ Failure modes handled
     its source URL and substitutes the documented sentinel ``'UNKNOWN'`` rather
     than raising.
 
+Observability (Assignment 10)
+-----------------------------
+Every tool call in this module is wrapped with ``@logged_tool`` from
+``obs_niloy``, which emits one line of JSON per call recording the tool name,
+sanitized input arguments, an output summary, elapsed milliseconds, and
+success/failure status. Logs are appended to
+``assignments/week10/logs/pipeline_run.jsonl``. All seeds are pinned in
+:func:`set_seeds`; see ``REPRODUCIBILITY.md`` for the full inventory of
+randomness in this pipeline.
+
 Usage
 -----
     python data_pipeline_niloy.py            # fetch, normalize, cache, write provenance
@@ -45,6 +55,7 @@ import argparse
 import hashlib
 import json
 import logging
+import random
 import re
 import sqlite3
 import urllib.error
@@ -54,6 +65,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
+import numpy as np
 from tenacity import (
     retry,
     retry_if_exception_type,
@@ -61,12 +73,17 @@ from tenacity import (
     wait_exponential,
 )
 
+from obs_niloy import configure_logging, logged_tool
+
 # --------------------------------------------------------------------------
 # Configuration
 # --------------------------------------------------------------------------
 
 #: Documented sentinel substituted for any missing or null field (failure mode b).
 SENTINEL = "UNKNOWN"
+
+#: Global seed for every source of pseudo-randomness in this pipeline.
+SEED = 42
 
 #: Week 7 chunk index — source 1.
 CHUNKS_PATH = Path(__file__).resolve().parents[1] / "week07" / "index" / "chunks.jsonl"
@@ -89,19 +106,38 @@ DB_PATH = Path(__file__).resolve().parent / "cache_niloy.sqlite"
 #: Provenance record.
 PROVENANCE_PATH = Path(__file__).resolve().parent / "provenance_niloy.json"
 
+#: Structured JSON log for this pipeline (Assignment 10 deliverable 1).
+LOG_PATH = Path(__file__).resolve().parents[1] / "week10" / "logs" / "pipeline_run.jsonl"
+
 #: Sensor generations recognised when normalizing free text.
 KNOWN_GENERATIONS = ("MuPix11", "MuPix10", "MuPix8", "MuPix7")
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(levelname)s %(message)s",
-)
 log = logging.getLogger("data_pipeline")
+
 
 #: Every missing-field substitution made during a run, written into provenance.
 MISSING_FIELD_LOG: list[dict] = []
+
+
+def set_seeds(seed: int = SEED) -> None:
+    """Pin every source of pseudo-randomness in this pipeline.
+
+    Called once at the top of :func:`main` before any other work. Seeding both
+    ``numpy`` and the standard-library ``random`` module covers the generators
+    this pipeline and its downstream notebook use. Sources of non-determinism
+    that a seed cannot control — notably the live arXiv API — are documented in
+    ``REPRODUCIBILITY.md`` and are neutralized instead by the SQLite cache.
+
+    Parameters
+    ----------
+    seed : int, optional
+        The seed value. Defaults to ``SEED`` (42).
+    """
+    np.random.seed(seed)
+    random.seed(seed)
+    log.info("seeds pinned: numpy=%d, random=%d", seed, seed)
 
 
 # --------------------------------------------------------------------------
@@ -206,6 +242,7 @@ def infer_sensor_generation(text: str) -> str | None:
 # --------------------------------------------------------------------------
 
 
+@logged_tool
 def load_pdf_chunks(chunks_path: Path = CHUNKS_PATH) -> list[dict]:
     """Load the Week 7 chunk index and normalize it into the internal schema.
 
@@ -272,6 +309,7 @@ def load_pdf_chunks(chunks_path: Path = CHUNKS_PATH) -> list[dict]:
 # --------------------------------------------------------------------------
 
 
+@logged_tool
 @retry(
     retry=retry_if_exception_type((urllib.error.URLError, TimeoutError, OSError)),
     stop=stop_after_attempt(3),
@@ -289,6 +327,10 @@ def fetch_arxiv_raw(
     attempts with exponential backoff (2s, 4s, 8s ... capped at 30s) whenever the
     request raises a network-level error, which is how arXiv surfaces both
     timeouts and rate limiting.
+
+    The ``@logged_tool`` decorator sits *outside* ``@retry``, so the JSON log
+    records one entry per logical tool call covering the whole retry sequence,
+    with ``elapsed_ms`` including any backoff waits.
 
     Parameters
     ----------
@@ -325,6 +367,7 @@ def fetch_arxiv_raw(
         return resp.read().decode("utf-8")
 
 
+@logged_tool
 def parse_arxiv(xml_text: str) -> list[dict]:
     """Parse arXiv Atom XML into records conforming to the internal schema.
 
@@ -452,6 +495,7 @@ def cache_is_populated(conn: sqlite3.Connection, source_type: str) -> bool:
     return cur.fetchone()["n"] > 0
 
 
+@logged_tool
 def write_records(conn: sqlite3.Connection, records: list[dict]) -> int:
     """Insert or replace records in the cache.
 
@@ -467,14 +511,35 @@ def write_records(conn: sqlite3.Connection, records: list[dict]) -> int:
     int
         Number of records written.
     """
+    # BUGFIX (Assignment 10, BUG-001): the previous statement was
+    # ``INSERT OR REPLACE``, which overwrote ``retrieved_at`` with a fresh
+    # wall-clock stamp on every run even when the underlying source had not
+    # changed. That silently made the cache non-reproducible. The upsert below
+    # keeps the original ``retrieved_at`` whenever the source ``version``
+    # (sha256 for PDFs, arXiv version string) is unchanged, so re-running the
+    # pipeline over unchanged sources leaves the cache byte-identical, while a
+    # genuinely changed source still gets a new access time.
     conn.executemany(
         """
-        INSERT OR REPLACE INTO records
+        INSERT INTO records
             (record_id, text, source_type, source_url, page,
              sensor_generation, kind, version, retrieved_at)
         VALUES
             (:record_id, :text, :source_type, :source_url, :page,
              :sensor_generation, :kind, :version, :retrieved_at)
+        ON CONFLICT(record_id) DO UPDATE SET
+            text              = excluded.text,
+            source_type       = excluded.source_type,
+            source_url        = excluded.source_url,
+            page              = excluded.page,
+            sensor_generation = excluded.sensor_generation,
+            kind              = excluded.kind,
+            version           = excluded.version,
+            retrieved_at      = CASE
+                                    WHEN records.version = excluded.version
+                                    THEN records.retrieved_at
+                                    ELSE excluded.retrieved_at
+                                END
         """,
         records,
     )
@@ -482,6 +547,7 @@ def write_records(conn: sqlite3.Connection, records: list[dict]) -> int:
     return len(records)
 
 
+@logged_tool
 def load_cached(conn: sqlite3.Connection, source_type: str | None = None) -> list[dict]:
     """Read records back out of the cache.
 
@@ -571,13 +637,15 @@ def write_provenance(
     )
 
     doc = {
-        "generated_at": utc_now(),
+        "generated_at": None,  # filled in below; see BUG-001 note
         "pipeline_module": Path(__file__).name,
         "internal_schema": [
             "record_id", "text", "source_type", "source_url", "page",
             "sensor_generation", "kind", "version", "retrieved_at",
         ],
         "sentinel_value": SENTINEL,
+        "seed": SEED,
+        "log_file": str(LOG_PATH),
         "datasets": [
             {
                 "name": "mupix_pdf_corpus",
@@ -620,6 +688,23 @@ def write_provenance(
         ],
         "missing_field_substitutions": _preserved_substitutions(path),
     }
+
+    # BUGFIX (Assignment 10, BUG-001): 'generated_at' was previously stamped
+    # with the wall clock on every run, so two runs over unchanged sources
+    # produced different provenance files. It now records when the provenance
+    # content last *changed*: if everything else in the document is identical
+    # to the existing file, the previous timestamp is carried forward.
+    doc["generated_at"] = utc_now()
+    if path.exists():
+        try:
+            prior = json.loads(path.read_text(encoding="utf-8"))
+            prior_ts = prior.pop("generated_at", None)
+            comparable = dict(doc)
+            comparable.pop("generated_at", None)
+            if prior == comparable and prior_ts:
+                doc["generated_at"] = prior_ts
+        except (json.JSONDecodeError, OSError):
+            log.warning("could not compare against prior provenance at %s", path)
 
     path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
     log.info("wrote provenance -> %s", path.name)
@@ -683,7 +768,12 @@ def run_pipeline(refresh: bool = False) -> dict:
 
 
 def main() -> None:
-    """Parse command-line arguments and run the pipeline."""
+    """Parse command-line arguments and run the pipeline.
+
+    Installs the JSON log handler and pins all seeds before any pipeline work
+    begins, so that every tool call in the run is captured and the run is
+    reproducible.
+    """
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--refresh",
@@ -691,6 +781,11 @@ def main() -> None:
         help="ignore the cache and re-fetch from the arXiv API",
     )
     args = parser.parse_args()
+
+    resolved_log = configure_logging(LOG_PATH)
+    set_seeds()
+    log.info("logging to %s", resolved_log)
+
     run_pipeline(refresh=args.refresh)
 
 
