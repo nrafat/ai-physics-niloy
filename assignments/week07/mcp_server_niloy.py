@@ -26,6 +26,7 @@ is how test_mcp_server_niloy.py exercises them.
 
 from __future__ import annotations
 
+import sys
 import json
 import math
 import os
@@ -372,6 +373,7 @@ def main() -> None:
     print(
         f"Loaded {len(corpus.chunks)} chunks from {chunks_path()} "
         f"({', '.join(corpus.sensor_generations)})",
+        file=sys.stderr,
         flush=True,
     )
     build_server().run()
