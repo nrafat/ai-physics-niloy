@@ -22,7 +22,7 @@ complete frozen development environment is in `requirements-full.txt`.
 
 ### 2. Data
 
-**There is no download step.** All input data is committed to the repository:
+**There is no download step.** Everything `make reproduce` reads is committed:
 
 | Input | Location |
 |---|---|
@@ -30,8 +30,12 @@ complete frozen development environment is in `requirements-full.txt`.
 | arXiv abstracts (25 entries), cached | `assignments/week09/cache_niloy.sqlite` |
 
 The pipeline is served entirely from the committed SQLite cache and makes no
-network call. No API key is required. Integrity of the cache is checked by the
-sha256 in section 4; `chunks.jsonl` is verified by git itself.
+network call. No API key is required.
+
+**The source PDFs are not in this repository.** `chunks.jsonl` was built by the
+Week 7 ingester from three MuPix/Mu3e documents, which are not redistributed
+here. Nothing in `make reproduce` reads them — the chunk index is the input.
+They matter for one thing only: provenance hashing. See section 5.
 
 ### 3. Reproduce
 
@@ -44,21 +48,21 @@ Week 9 lab notebook in place, regenerating both figures.
 
 ### 4. Expected outputs
 
-After `make reproduce`, these two files must hash exactly as below:
+`make reproduce` rewrites `provenance_niloy.json`, `cache_niloy.sqlite` and
+both figures.
 
-```
-08089913c20677413917ad98e858cc08510b424a9889037785cda4d49184daf1  provenance_niloy.json
-a766244adf20819b69bb531657b171f498e023f2cc93bdfc206d53be0f045b65  cache_niloy.sqlite
-```
+**Do not verify these by checksum.** None of them are byte-reproducible across
+machines. The provenance file records wall-clock timestamps and absolute paths;
+the SQLite file's internal layout is rewritten on every run; matplotlib output
+varies by version. A fresh clone will produce different hashes from the
+committed copies, and that is expected rather than a failure. Section 5 says
+what varies and why.
 
-Check with:
+**Verify by value instead.** The pipeline's console output must report 430 pdf
+records and 25 arXiv records, the arXiv source served from cache with no API
+call, and 23 missing-field substitutions.
 
-```bash
-cd assignments/week09 && sha256sum provenance_niloy.json cache_niloy.sqlite
-```
-
-The two regenerated figures are not guaranteed byte-identical across matplotlib
-versions, so verify them by value instead. `rank_comparison_niloy.png` must show:
+`rank_comparison_niloy.png` must show:
 
 | Quantity | Expected |
 |---|---|
@@ -74,8 +78,25 @@ To confirm the pipeline is deterministic across consecutive runs:
 make verify-reproducible
 ```
 
+Note the scope of that check. It runs the pipeline twice on one machine and
+compares the two runs against each other. It does **not** compare a regenerated
+artifact against the committed one — a weaker guarantee than it first appears,
+and the reason the checksum claim above was removed.
+
 ### 5. Known failure modes
 
+- **`make reproduce` degrades the committed provenance file.** Every PDF
+  `version` field in `provenance_niloy.json` is a sha256 of the source document.
+  Those documents are not in this repository, so on any machine but the author's
+  they cannot be hashed and the sentinel `UNKNOWN` is written in place of each
+  digest. The committed copy of `provenance_niloy.json` is the authoritative
+  record of those hashes. Workaround: after reproducing, restore it with
+  `git checkout -- assignments/week09/provenance_niloy.json`.
+- **`provenance_niloy.json` records absolute paths.** Every `path`,
+  `source_url`, `chunk_index` and `log_file` entry is the absolute path on the
+  machine that generated the file, so none of them will resolve on yours. They
+  are a record of what was read, not a usable location. No workaround; fixing
+  this requires making the pipeline write paths relative to the repository root.
 - **`make reproduce` fails when run from outside the repository root.** The
   Makefile uses paths relative to the root. Workaround: `cd` to the root first.
 - **Notebook execution aborts on a slow machine.** `nbconvert` is capped at a
