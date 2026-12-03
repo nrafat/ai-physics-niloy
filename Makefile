@@ -83,3 +83,6 @@ verify-reproducible:
 
 clean-logs:
 	rm -f $(LOG)
+
+.PHONY: reproduce
+reproduce: result

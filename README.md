@@ -4,6 +4,92 @@ Nafis Niloy
 
 ---
 
+## Quick start — reproduce the key result
+
+**Tested on:** Python 3.12.3, Linux Mint 22.2.
+
+### 1. Install
+
+```bash
+git clone https://github.com/nrafat/ai-physics-niloy.git
+cd ai-physics-niloy
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+`requirements.txt` pins only the packages needed to reproduce the result. The
+complete frozen development environment is in `requirements-full.txt`.
+
+### 2. Data
+
+**There is no download step.** All input data is committed to the repository:
+
+| Input | Location |
+|---|---|
+| MuPix/Mu3e documentation chunk index (430 chunks) | `assignments/week07/index/chunks.jsonl` |
+| arXiv abstracts (25 entries), cached | `assignments/week09/cache_niloy.sqlite` |
+
+The pipeline is served entirely from the committed SQLite cache and makes no
+network call. No API key is required. Integrity of the cache is checked by the
+sha256 in section 4; `chunks.jsonl` is verified by git itself.
+
+### 3. Reproduce
+
+```bash
+make reproduce
+```
+
+Run from the repository root. This runs the ingestion pipeline and executes the
+Week 9 lab notebook in place, regenerating both figures.
+
+### 4. Expected outputs
+
+After `make reproduce`, these two files must hash exactly as below:
+
+```
+08089913c20677413917ad98e858cc08510b424a9889037785cda4d49184daf1  provenance_niloy.json
+a766244adf20819b69bb531657b171f498e023f2cc93bdfc206d53be0f045b65  cache_niloy.sqlite
+```
+
+Check with:
+
+```bash
+cd assignments/week09 && sha256sum provenance_niloy.json cache_niloy.sqlite
+```
+
+The two regenerated figures are not guaranteed byte-identical across matplotlib
+versions, so verify them by value instead. `rank_comparison_niloy.png` must show:
+
+| Quantity | Expected |
+|---|---|
+| Hit rate at top-5, all three conditions | 90% |
+| Mean gold-chunk rank, PDF only | 2.30 |
+| Mean gold-chunk rank, PDF + arXiv | 2.60 |
+| Questions whose gold rank fell | 3 (q01, q03, q09) |
+| Questions whose gold rank improved | 0 |
+
+To confirm the pipeline is deterministic across consecutive runs:
+
+```bash
+make verify-reproducible
+```
+
+### 5. Known failure modes
+
+- **`make reproduce` fails when run from outside the repository root.** The
+  Makefile uses paths relative to the root. Workaround: `cd` to the root first.
+- **Notebook execution aborts on a slow machine.** `nbconvert` is capped at a
+  600-second timeout. Workaround: raise `--ExecutePreprocessor.timeout` in the
+  `result` target of the `Makefile`.
+- **The pins assume Python 3.12.** `numpy==2.5.3` and `pandas==3.1.0` ship no
+  wheels for older interpreters, so `pip install` falls back to a source build
+  that usually fails. Workaround: use Python 3.12.
+- **`assignments/week10/logs/pipeline_run.jsonl` grows on every run.** It is
+  opened in append mode by design, so it holds all runs rather than the latest.
+  Workaround: `make clean-logs`.
+
+---
+
 ## Assignment 2 — First Contact: Querying an LLM API with Physics Questions
 
 ### What this notebook does
@@ -392,7 +478,7 @@ the before-and-after hashes.
 From a fresh clone, after steps 1–3 of the Assignment 9 instructions above:
 
 ```bash
-make result
+make reproduce
 ```
 
 This runs the pipeline (served from the committed cache, so no network call) and
