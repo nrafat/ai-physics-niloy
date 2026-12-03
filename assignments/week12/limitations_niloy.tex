@@ -1,0 +1,76 @@
+% limitations_niloy.tex — limitations section, PHYS 7440 final project.
+% Standalone so it compiles on its own; the \section block is what moves into the paper.
+\documentclass[aps,prd,reprint,nofootinbib]{revtex4-2}
+\usepackage{amsmath}
+
+\begin{document}
+
+\title{Limitations (draft section)}
+\author{N.~R. Niloy}
+\affiliation{PHYS 7440 --- Generative AI in Physics Research}
+\maketitle
+
+\section{Limitations}
+
+Two failure modes bound what this system can do, and the evaluation set is small
+enough that a third limitation --- statistical power --- constrains every claim
+made from it.
+
+The first failure mode is retrieval. Candidate passages are ranked by BM25 over
+the literal words of the documentation, with no embedding model and no semantic
+layer, so a question phrased in vocabulary the documentation does not use
+retrieves nothing relevant. This is quantifiable on the evaluation set: the gold
+passage was retrieved for $9$ of $11$ questions, placing a hard ceiling of
+$0.82$ on accuracy regardless of how good the generation stage becomes. Both
+misses are diagnostic rather than random. One asked for threshold register names
+and addresses, which live in tables that the ingestion stage extracts less
+reliably than prose. The other asked to compare pixel pitch between the MuPix10
+and MuPix11 generations, and failed for a structural reason: each chunk is
+labelled with whichever sensor generation it names most often, so a passage
+comparing two generations receives exactly one label and becomes invisible to a
+search filtered on the other. Precisely the comparative passages a new group
+member most wants are the ones this labelling scheme hides. Overcoming the
+general case requires dense retrieval over sentence embeddings, which costs an
+additional model dependency and a network call at index time, and forfeits the
+property that the whole retrieval path runs from the standard library alone ---
+a trade-off reported in the same terms for accelerator technical
+documentation~\cite{dai2025}. Overcoming the labelling case is cheaper: declare
+the generation per document at ingestion and let a chunk carry several labels.
+
+The second failure mode occurs after retrieval has already succeeded. On $2$ of
+the $9$ questions where the gold passage was retrieved --- $22\%$ --- the
+generation stage still produced a wrong result. In one case the documentation
+genuinely contains two numbers for sensor thickness, 100~$\mu$m for the devices
+characterised in detail and 50~$\mu$m as the Mu3e requirement, and the model
+resolved the ambiguity the wrong way while displaying both values in its own
+reasoning. In the other it reported the answer as absent when the retrieved text
+contained it. The second behaviour is the safer of the two: across the
+evaluation the model declined to answer three times and never invented a value,
+so its errors are biased toward omission rather than confabulation. That bias is
+desirable for an onboarding tool but it is not guaranteed by anything in the
+design --- it is a property of the model and the prompt, neither of which is
+pinned. Overcoming this failure mode requires returning the source passage and
+page alongside every answer so a reader can check the resolution themselves,
+rather than attempting to make the model arbitrate contradictions in the
+documentation.
+
+Finally, the evaluation rests on $11$ questions, giving a 95\% confidence
+interval of roughly $[0.35, 0.85]$ around every accuracy reported. Differences
+smaller than about thirty percentage points are undetectable here, so the
+observed null difference between the full pipeline and the retrieval-only
+baseline bounds the effect rather than excluding it. Two further reproducibility
+limits should be recorded: the generation model is a hosted service that cannot
+be pinned in \texttt{requirements.txt}, and the model used for the preceding
+evaluation round was retired during this project; and the installed client
+library rejected an explicit temperature setting, so the reported run used the
+API default rather than deterministic sampling.
+
+\begin{thebibliography}{9}
+\bibitem{dai2025}
+S.~Dai, R.~Ischebeck, M.~Sapinski, and A.~Grycner,
+\textit{Application of large language models for the extraction of information
+from particle accelerator technical documentation},
+arXiv:2509.02227 (2025).
+\end{thebibliography}
+
+\end{document}

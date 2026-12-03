@@ -1,0 +1,23 @@
+{
+  "n_questions_answer_key": 11,
+  "n_questions_scored": 11,
+  "n_questions_baseline_file": 11,
+  "pipeline_correct": 7,
+  "pipeline_accuracy": 0.6364,
+  "pipeline_ci95": [
+    0.3538,
+    0.8483
+  ],
+  "baseline_correct": 7,
+  "baseline_accuracy": 0.6364,
+  "baseline_ci95": [
+    0.3538,
+    0.8483
+  ],
+  "difference": 0.0,
+  "gold_chunk_retrieved": 9,
+  "baseline_wrong_generation_label": 3,
+  "pipeline_said_not_found": 3,
+  "model": "claude-sonnet-5-5",
+  "temperature_zero": "False"
+}

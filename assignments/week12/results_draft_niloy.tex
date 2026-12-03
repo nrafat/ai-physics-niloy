@@ -1,0 +1,122 @@
+% results_draft_niloy.tex — draft results section, PHYS 7440 final project.
+% Standalone so it compiles on its own; the \section block is what moves into the paper.
+\documentclass[aps,prd,reprint,nofootinbib]{revtex4-2}
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\begin{document}
+
+\title{Results (draft section)}
+\author{N.~R. Niloy}
+\affiliation{PHYS 7440 --- Generative AI in Physics Research}
+\maketitle
+
+\section{Results}
+
+\subsection{Evaluation setup}
+
+The assistant was evaluated on a fixed set of $n=11$ questions drawn from the
+MuPix sensor documentation corpus: a 151-page dissertation, a 37-page MuPix10
+documentation note, and a 17-page MuPix11 extract, ingested into an index of 430
+chunks. The primary metric is the fraction of questions answered correctly,
+graded by hand against an answer key that was frozen before any scoring run. Two
+conditions were compared on identical questions and identical documents: a
+BM25-only baseline, which returns ranked passages and nothing else, and the full
+pipeline, which passes the same retrieved passages to a language model
+(\texttt{claude-sonnet-5-5}) that composes an answer. The only difference between
+conditions is the generation step. Uncertainties are Wilson score intervals at
+95\% confidence, which are appropriate for a binomial proportion at this sample
+size and do not run outside $[0,1]$ as a normal approximation would.
+
+\subsection{Primary result}
+
+Both conditions answered $7$ of $11$ questions correctly, giving an accuracy of
+$0.64^{+0.21}_{-0.28}$ (95\% Wilson interval $[0.35, 0.85]$) for each. The
+difference between the full pipeline and the retrieval-only baseline is
+$0.00$. Figure~\ref{fig:accuracy} shows the comparison.
+
+\begin{figure}[tb]
+\includegraphics[width=\columnwidth]{results_fig1_niloy.pdf}
+\caption{Fraction of documentation questions answered correctly by the
+retrieval-only BM25 baseline and by the full retrieval-plus-generation pipeline,
+on the same $n=11$ question set. Error bars are 95\% Wilson score intervals. The
+two conditions are indistinguishable at this sample size.}
+\label{fig:accuracy}
+\end{figure}
+
+\subsection{Physical meaning of the extracted quantities}
+
+Each correct answer is a sensor design or performance parameter, and the units
+carry the physics. The pixel pitch ($80 \times 80~\mu$m$^2$) sets the spatial
+granularity and therefore the single-hit position resolution. The active area
+($20.48 \times 20$~mm$^2$) sets how much silicon is instrumented per sensor and
+hence how many sensors a layer requires. The per-pixel time resolution
+($6 \pm 1$~ns intrinsic) governs how finely hits can be separated in time, which
+is what suppresses accidental coincidences. The power density
+($280$~mW/cm$^2$) determines the cooling load, a hard constraint for a thinned,
+low-material tracker. The matrix dimensions ($256$ columns $\times$ $250$ rows)
+fix the channel count; the substrate resistivity ($200~\Omega$\,cm) determines
+the achievable depletion depth and therefore the collected charge; and the link
+bandwidth ($1.25$~Gbit/s per LVDS link) bounds the hit rate the sensor can read
+out. None of these quantities is computed by the model. Each is transcribed from
+the documentation, so an error is a transcription or interpretation error rather
+than a physical miscalculation --- a distinction that matters when judging what
+kind of mistake the system is capable of making.
+
+\subsection{Error structure}
+
+The two conditions agree on $9$ of $11$ questions. The two disagreements run in
+opposite directions and cancel: on one question the baseline's top-ranked passage
+contained the answer plainly while the model misread it, and on another the
+model assembled a correct answer from a passage the baseline's ranking alone did
+not resolve. The null difference is therefore not a case of the model changing
+nothing; it is two changes of opposite sign.
+
+The four failures decompose cleanly. In two cases the gold passage was never
+retrieved, so neither condition could succeed: a question about threshold
+register names and addresses, and a question comparing pixel pitch across the
+MuPix10 and MuPix11 generations. Retrieval located the gold passage for $9$ of
+$11$ questions, placing a ceiling of $0.82$ on what any generation stage could
+achieve here. In the remaining two failures the correct passage was retrieved and
+the generation step still failed: once by resolving a genuine ambiguity in the
+documentation the wrong way --- the sensor thickness is quoted as 100~$\mu$m for
+the thoroughly characterised devices and 50~$\mu$m as the Mu3e requirement, and
+the model concluded with the requirement value --- and once by reporting the
+answer as absent when it was present in the retrieved text.
+
+\subsection{Unexpected result}
+
+The null difference was not anticipated. Work on language-model extraction from
+accelerator technical documentation reports gains over keyword retrieval on
+comparable tasks~\cite{dai2025}, and the project was designed on that
+expectation. Two features of this question set explain the discrepancy. Most
+questions ask for a single tabulated value, which a lexical ranker already
+surfaces in its top passage, so the generation step has little to add. And the
+grading treats a retrieved passage containing the value as a baseline success,
+which is generous to the baseline in a way that a reader-facing metric would not
+be.
+
+A second unanticipated behaviour: on all three questions it could not answer, the
+model declined explicitly rather than confabulating. One of those three
+abstentions was false --- the answer was in the retrieved text. For a tool
+intended to onboard new group members, a false abstention is a far cheaper error
+than a confident wrong number, so this behaviour is desirable even though it
+costs accuracy.
+
+\subsection{Caveat on sample size}
+
+With $n=11$ the confidence interval spans roughly $0.35$ to $0.85$. This
+evaluation can detect only large differences; a true improvement of ten or
+twenty percentage points would be invisible here. The null result should be read
+as the absence of a large effect, not as evidence that the generation step is
+worthless.
+
+\begin{thebibliography}{9}
+\bibitem{dai2025}
+S.~Dai, R.~Ischebeck, M.~Sapinski, and A.~Grycner,
+\textit{Application of large language models for the extraction of information
+from particle accelerator technical documentation},
+arXiv:2509.02227 (2025).
+\end{thebibliography}
+
+\end{document}
