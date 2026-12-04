@@ -39,8 +39,17 @@ the moment any sampling is introduced.
 
 ## 2. Language-model calls
 
-**Temperature is set to 0** for every model call in the project, which is the
-lowest setting both providers accept. The model name and version are recorded
+**Temperature is set to 0 where the client library accepts it**, which is the
+lowest setting both providers accept.
+
+**Exception, Week 12.** The installed `anthropic` client (1.5.0) rejects the
+`temperature` argument outright, so the Week 12 evaluation run was made at the
+API default rather than at 0. `run_eval_niloy.py` detects this, falls back, and
+records the outcome: `metrics_niloy.json` and every row of
+`pipeline_answers_niloy.csv` carry `temperature_zero = False`. The reported
+answers are therefore a single non-deterministic sample, not a deterministic
+one. Upgrading the client is the fix; until then this is stated rather than
+claimed away. The model name and version are recorded
 with each call rather than relying on a provider alias.
 
 Two caveats are stated honestly rather than claimed away:

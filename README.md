@@ -48,6 +48,20 @@ Week 9 lab notebook in place, regenerating both figures.
 
 ### 4. Expected outputs
 
+**Week 12 paper result** (`make paper`, or
+`python assignments/week12/run_eval_niloy.py --score`). No API key needed:
+
+| Quantity | Expected |
+|---|---|
+| Questions scored | 11 |
+| Full pipeline correct | 7/11 = 0.64, 95% Wilson [0.35, 0.85] |
+| BM25 baseline correct | 7/11 = 0.64, 95% Wilson [0.35, 0.85] |
+| Difference | 0.00 |
+| Model | `claude-sonnet-5-5` |
+
+Written to `assignments/week12/metrics_niloy.json` and
+`assignments/week12/results_fig1_niloy.pdf`.
+
 `make reproduce` rewrites `provenance_niloy.json`, `cache_niloy.sqlite` and
 both figures.
 
@@ -84,6 +98,16 @@ artifact against the committed one — a weaker guarantee than it first appears,
 and the reason the checksum claim above was removed.
 
 ### 5. Known failure modes
+
+**Intel macOS: `pip install -r requirements.txt` fails building `cryptography`.**
+`cryptography` has no prebuilt wheel for that platform and the source build needs
+a Rust/OpenSSL toolchain. Install with a binary wheel instead:
+
+```bash
+ pip install --only-binary=cryptography -r requirements.txt
+```
+
+Reported by a reviewer on Darwin 24 / Intel x86_64, 2026-12-03.
 
 - **`make reproduce` degrades the committed provenance file.** Every PDF
   `version` field in `provenance_niloy.json` is a sha256 of the source document.

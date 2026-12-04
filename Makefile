@@ -17,13 +17,16 @@ WEEK09  := assignments/week09
 WEEK10  := assignments/week10
 LOG     := $(WEEK10)/logs/pipeline_run.jsonl
 RESULT  := $(WEEK09)/rank_comparison_niloy.png
+WEEK12  := assignments/week12
+PAPER   := $(WEEK12)/results_fig1_niloy.pdf
 
-.PHONY: help pipeline result verify-reproducible clean-logs
+.PHONY: help pipeline result paper verify-reproducible clean-logs
 
 help:
 	@echo "Targets:"
 	@echo "  make pipeline             Run the ingestion pipeline (cached; no network)"
 	@echo "  make result               Regenerate the key analysis result figure"
+	@echo "  make paper                Rescore the evaluation and rebuild the paper figure"
 	@echo "  make verify-reproducible  Run the pipeline twice and compare output hashes"
 	@echo "  make clean-logs           Remove the accumulated JSON log file"
 
@@ -81,8 +84,20 @@ verify-reproducible:
 		exit 1; \
 	fi
 
+# ---------------------------------------------------------------------
+# Rebuild the paper's figure and metrics.
+#
+# Rescores the committed per-question answers against the committed
+# answer key and baseline. Reads no model and needs no API key, so this
+# is deterministic and safe to run from a fresh clone.
+# ---------------------------------------------------------------------
+paper:
+	$(PYTHON) $(WEEK12)/run_eval_niloy.py --score
+	@echo
+	@echo "Paper figure regenerated: $(PAPER)"
+
 clean-logs:
 	rm -f $(LOG)
 
 .PHONY: reproduce
-reproduce: result
+reproduce: result paper
