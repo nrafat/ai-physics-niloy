@@ -6,7 +6,9 @@ Nafis Niloy
 
 ## Quick start — reproduce the key result
 
-**Tested on:** Python 3.12.3, Linux Mint 22.2.
+**Tested on:** Python 3.12.3 (Linux Mint 22.2), and Python 3.13 — a reviewer
+installed the pinned requirements unchanged on 3.13 on 2026-12-07 and the
+pipeline ran to completion.
 
 ### 1. Install
 
@@ -19,6 +21,13 @@ pip install -r requirements.txt
 
 `requirements.txt` pins only the packages needed to reproduce the result. The
 complete frozen development environment is in `requirements-full.txt`.
+
+**Which file you need.** Reproducing the headline result requires neither an API
+key nor the `anthropic` package — `make reproduce` and `make paper` are entirely
+offline. `anthropic` is pinned in `requirements-full.txt` only (`anthropic==1.5.0`),
+and is needed solely to regenerate the model's answers with
+`run_eval_niloy.py --run`. Install that file instead if you intend to re-run the
+model calls.
 
 ### 2. Data
 
@@ -46,6 +55,12 @@ make reproduce
 Run from the repository root. This runs the ingestion pipeline and executes the
 Week 9 lab notebook in place, regenerating both figures.
 
+**Runtime and cost.** About 7 seconds end to end on the development machine
+(measured 6.8 s wall clock, Python 3.12.3 / Linux Mint 22.2, 2026-12-08). It
+issues no network request and makes no API call, so it costs nothing and needs
+no key. Notebook execution dominates that time; `nbconvert` is capped at a
+600-second timeout, which leaves a slow machine ample headroom.
+
 ### 4. Expected outputs
 
 **Week 12 paper result** (`make paper`, or
@@ -66,7 +81,7 @@ Written to `assignments/week12/metrics_niloy.json` and
 both figures.
 
 **Do not verify these by checksum.** None of them are byte-reproducible across
-machines. The provenance file records wall-clock timestamps and absolute paths;
+machines. The provenance file records wall-clock timestamps;
 the SQLite file's internal layout is rewritten on every run; matplotlib output
 varies by version. A fresh clone will produce different hashes from the
 committed copies, and that is expected rather than a failure. Section 5 says
@@ -109,26 +124,27 @@ a Rust/OpenSSL toolchain. Install with a binary wheel instead:
 
 Reported by a reviewer on Darwin 24 / Intel x86_64, 2026-12-03.
 
-- **`make reproduce` degrades the committed provenance file.** Every PDF
-  `version` field in `provenance_niloy.json` is a sha256 of the source document.
-  Those documents are not in this repository, so on any machine but the author's
-  they cannot be hashed and the sentinel `UNKNOWN` is written in place of each
-  digest. The committed copy of `provenance_niloy.json` is the authoritative
-  record of those hashes. Workaround: after reproducing, restore it with
-  `git checkout -- assignments/week09/provenance_niloy.json`.
-- **`provenance_niloy.json` records absolute paths.** Every `path`,
-  `source_url`, `chunk_index` and `log_file` entry is the absolute path on the
-  machine that generated the file, so none of them will resolve on yours. They
-  are a record of what was read, not a usable location. No workaround; fixing
-  this requires making the pipeline write paths relative to the repository root.
+- **`make reproduce` rewrites `provenance_niloy.json`, but no longer degrades
+  it.** Every PDF `version` field is a sha256 of a source document, and those
+  documents are not in this repository, so on any machine but the author's they
+  cannot be hashed. The writer now carries the previously recorded digest
+  forward when the file itself is absent, tagging the entry
+  `"version_source": "previous run (file not present)"`, rather than overwriting
+  the digest with the sentinel `UNKNOWN`. A PDF that *is* present and has
+  changed still updates normally. The file's `generated_at` and `accessed_at`
+  timestamps are still rewritten on every run, so the file does change — it no
+  longer loses information. The previous workaround
+  (`git checkout -- assignments/week09/provenance_niloy.json`) is withdrawn and
+  is no longer needed. Fixed 2026-12-08 in response to peer review.
 - **`make reproduce` fails when run from outside the repository root.** The
   Makefile uses paths relative to the root. Workaround: `cd` to the root first.
 - **Notebook execution aborts on a slow machine.** `nbconvert` is capped at a
   600-second timeout. Workaround: raise `--ExecutePreprocessor.timeout` in the
   `result` target of the `Makefile`.
-- **The pins assume Python 3.12.** `numpy==2.5.3` and `pandas==3.1.0` ship no
-  wheels for older interpreters, so `pip install` falls back to a source build
-  that usually fails. Workaround: use Python 3.12.
+- **The pins assume Python 3.12 or newer.** `numpy==2.5.3` and `pandas==3.1.0`
+  ship no wheels for older interpreters, so `pip install` falls back to a source
+  build that usually fails. Python 3.13 was confirmed working by a reviewer on
+  2026-12-07 with the pins unchanged. Workaround: use Python 3.12 or 3.13.
 - **`assignments/week10/logs/pipeline_run.jsonl` grows on every run.** It is
   opened in append mode by design, so it holds all runs rather than the latest.
   Workaround: `make clean-logs`.
@@ -451,6 +467,15 @@ change. The effect is small but one-directional.
 - **Abstracts retain LaTeX markup.** arXiv summaries arrive containing fragments
   such as `$\mu\text{m}$`. BM25 tokenization discards them, but any future
   generation step over these records would see the markup.
+- **No scored question depends on a substituted field.** All 23 sentinel
+  substitutions are `sensor_generation` on arXiv abstracts; every entry in
+  `provenance_niloy.json` under `missing_field_substitutions` carries an arXiv
+  abs URL as its `source_url`, and no PDF chunk required a sentinel. The Week 12
+  scoring run builds its context from `retrieved_chunk_ids` resolved against
+  `assignments/week07/index/chunks.jsonl`, the PDF chunk index, so it never
+  reads an arXiv record at all. The substituted field is therefore absent from
+  the scored path twice over: a field the generation step does not read, on
+  records it does not see. Raised in peer review, 2026-12-07.
 
 ### AI assistance acknowledgement
 

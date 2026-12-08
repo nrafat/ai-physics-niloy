@@ -110,3 +110,33 @@ ran successfully twice" and "the pipeline produced the same thing twice" are
 different claims, and only the second one is reproducibility.
 
 ---
+
+## Origin of recorded bugs — AI-generated code
+
+**Added:** 2026-12-08, in response to Week 11 peer review.
+
+The review noted that this log did not say whether any recorded bug originated
+in AI-generated code. It should, and the answer is yes.
+
+**BUG-001 originated in AI-generated code.** `data_pipeline_niloy.py` was
+drafted with Claude's assistance, and the `INSERT OR REPLACE` statement that
+rewrote `retrieved_at` on all 430 cached records every run came from that draft.
+The unconditional `"generated_at": utc_now()` in `write_provenance` came from
+the same draft.
+
+**Failure-mode category: silent non-determinism.** Nothing raised, nothing was
+logged as wrong, record counts and exit status were identical between runs, and
+the defect was invisible until the output artifacts were hashed. This category
+is worth naming separately because it is the one least likely to be caught by
+reading generated code: `INSERT OR REPLACE` is correct in isolation and reads as
+idiomatic SQL. It is wrong only in relation to a requirement — that re-running
+over unchanged sources produce unchanged output — which is stated in
+`REPRODUCIBILITY.md` and nowhere in the code itself.
+
+The generalisable lesson is that reviewing AI-generated code line by line does
+not surface this class of defect, because each line is defensible. Only
+executing the code twice and comparing artifacts does.
+
+No other bug in this log originated in AI-generated code.
+
+---
