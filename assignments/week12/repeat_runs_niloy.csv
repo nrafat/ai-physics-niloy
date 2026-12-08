@@ -1,0 +1,42 @@
+qid,run,answer,graded_answer,matches_graded,graded_correct
+q01,1,"The MuPix10 pixel size is 80×80 µm², so its pixel pitch is 80 µm.","The MuPix10 pixel size is 80×80 µm², i.e. a pixel pitch of 80 µm.",False,True
+q02,1,"The MuPix10 active area is 20.48 × 20 mm, which is about 410 mm². The 400 mm² figure in the excerpts is the requirement, not the MuPix10 value.","The MuPix10 active area is 20.48 × 20 mm², which is about 410 mm². One excerpt lists 400 mm², but that is the requirement value, and the MuPix10 column gives 410 mm².",False,True
+q03,1,"MuPix10 is to be thinned to 50 µm for the Mu3e pixel tracker, though the results so far come from 100 µm sensors.","The excerpts give 50 µm as the Mu3e requirement for MuPix10 thickness, while the MuPix10 column in the comparison table lists 100 µm (with 50 µm in parentheses). The dissertation says only 100 µm sensors have been investigated thoroughly so far. The 200 Ωcm substrate was chosen to allow full depletion after thinning to 50 µm.
+
+MuPix10 is thinned to 50 µm for the Mu3e detector (the requirement), though the 100 µm sensors are the ones thoroughly studied so far.",False,False
+q04,1,NOT FOUND,NOT FOUND,True,False
+q05,1,"MuPix10 achieves a per-pixel time resolution of (6±1) ns, and about 7.6 ns for the corrected sensor-level data (≈12.6 ns uncorrected).","MuPix10 achieves a per-pixel time resolution of (6±1) ns. With corrections applied, the sensor time resolution is about 7.6 ns (about 12.6 ns uncorrected).",False,True
+q06,1,"The MuPix10 power consumption is 280 mW/cm² (in single-supply mode, normalised to the total chip surface); it falls to 186 mW/cm² when corrected for power dissipated in the undesired wire resistances.","The MuPix10 power consumption is 280 mW/cm² (normalised to the total chip surface), or 186 mW/cm² when corrected for power dissipated in the undesired wire resistances.",False,True
+q07,1,The MuPix10 matrix has 256 columns and 250 rows of pixels (pixel size 80×80 µm²).,"The MuPix10 matrix has 256 columns and 250 rows of pixels (per Table 3.3, ""columns × rows 256×250"").",False,True
+q08,1,MuPix10 uses a 200 Ωcm substrate resistivity.,MuPix10 uses a 200 Ωcm substrate resistivity.,True,True
+q09,1,"Each MuPix10 LVDS link runs at 1.25 Gbit/s, based on the table listing 3+1 LVDS links with a maximum bandwidth of 3×1.25 Gbit/s.","Each MuPix10 LVDS link runs at 1.25 Gbit/s, from the maximum bandwidth of 3×1.25 Gbit/s over its 3+1 links.",False,True
+q10,1,NOT FOUND,NOT FOUND,True,False
+q11,1,NOT FOUND,NOT FOUND,True,False
+q01,2,"The MuPix10 pixel size is 80×80 µm², so its pixel pitch is 80 µm.","The MuPix10 pixel size is 80×80 µm², i.e. a pixel pitch of 80 µm.",False,True
+q02,2,"The MuPix10 active area is 20.48 × 20 mm², about 410 mm² (the 400 mm² figure is the requirement, not the chip's value).","The MuPix10 active area is 20.48 × 20 mm², which is about 410 mm². One excerpt lists 400 mm², but that is the requirement value, and the MuPix10 column gives 410 mm².",False,True
+q03,2,"The excerpts give two figures. The requirement for the Mu3e pixel tracker is a sensor thinned to 50 µm. The MuPix10 itself has been studied mainly at 100 µm (listed as ""100 (50)""), and thinning down to 50 µm is the stated goal. Table 3.3 also lists available thicknesses of 50, 60, 70, 80, 100 and 625 µm.
+
+For the Mu3e detector, MuPix10 is to be thinned to 50 µm, although the thoroughly studied sensors so far are 100 µm thick.","The excerpts give 50 µm as the Mu3e requirement for MuPix10 thickness, while the MuPix10 column in the comparison table lists 100 µm (with 50 µm in parentheses). The dissertation says only 100 µm sensors have been investigated thoroughly so far. The 200 Ωcm substrate was chosen to allow full depletion after thinning to 50 µm.
+
+MuPix10 is thinned to 50 µm for the Mu3e detector (the requirement), though the 100 µm sensors are the ones thoroughly studied so far.",False,False
+q04,2,NOT FOUND,NOT FOUND,True,False
+q05,2,"MuPix10 achieves a per-pixel time resolution of (6±1) ns. Its overall resolution is about 7.6 ns with correction, versus about 12.6 ns uncorrected.","MuPix10 achieves a per-pixel time resolution of (6±1) ns. With corrections applied, the sensor time resolution is about 7.6 ns (about 12.6 ns uncorrected).",False,True
+q06,2,"The MuPix10 power consumption is 280 mW/cm² (with the single supply voltage), or 186 mW/cm² when corrected for power dissipated in the undesired wire resistances.","The MuPix10 power consumption is 280 mW/cm² (normalised to the total chip surface), or 186 mW/cm² when corrected for power dissipated in the undesired wire resistances.",False,True
+q07,2,The MuPix10 matrix has 256 columns and 250 rows of pixels (per Table 3.3: columns × rows = 256×250).,"The MuPix10 matrix has 256 columns and 250 rows of pixels (per Table 3.3, ""columns × rows 256×250"").",False,True
+q08,2,MuPix10 uses a 200 Ωcm substrate resistivity.,MuPix10 uses a 200 Ωcm substrate resistivity.,True,True
+q09,2,"Each MuPix10 LVDS link runs at 1.25 Gbit/s, based on the table's ""3×1.25 Gbit/s"" maximum bandwidth for the 3 main links (the excerpts state this rate per link only for MuPix11).","Each MuPix10 LVDS link runs at 1.25 Gbit/s, from the maximum bandwidth of 3×1.25 Gbit/s over its 3+1 links.",False,True
+q10,2,NOT FOUND,NOT FOUND,True,False
+q11,2,NOT FOUND,NOT FOUND,True,False
+q01,3,"The MuPix10 pixel size is 80×80 µm², so its pixel pitch is 80 µm.","The MuPix10 pixel size is 80×80 µm², i.e. a pixel pitch of 80 µm.",False,True
+q02,3,"The MuPix10 active area is 20.48 × 20 mm², which is about 410 mm². The 400 mm² figure is the requirement, though one table of MuPix10 dimensions also lists 400.","The MuPix10 active area is 20.48 × 20 mm², which is about 410 mm². One excerpt lists 400 mm², but that is the requirement value, and the MuPix10 column gives 410 mm².",False,True
+q03,3,"MuPix10 is meant to be thinned to 50 µm for the Mu3e detector, although only 100 µm sensors have been thoroughly studied so far.","The excerpts give 50 µm as the Mu3e requirement for MuPix10 thickness, while the MuPix10 column in the comparison table lists 100 µm (with 50 µm in parentheses). The dissertation says only 100 µm sensors have been investigated thoroughly so far. The 200 Ωcm substrate was chosen to allow full depletion after thinning to 50 µm.
+
+MuPix10 is thinned to 50 µm for the Mu3e detector (the requirement), though the 100 µm sensors are the ones thoroughly studied so far.",False,False
+q04,3,NOT FOUND,NOT FOUND,True,False
+q05,3,"MuPix10 achieves a per-pixel time resolution of (6±1) ns, and about 7.6 ns for the corrected sensor-level data (12.6 ns uncorrected).","MuPix10 achieves a per-pixel time resolution of (6±1) ns. With corrections applied, the sensor time resolution is about 7.6 ns (about 12.6 ns uncorrected).",False,True
+q06,3,The MuPix10 power consumption is 280 mW/cm² (single supply voltage mode; 186 mW/cm² when corrected for wire-resistance losses).,"The MuPix10 power consumption is 280 mW/cm² (normalised to the total chip surface), or 186 mW/cm² when corrected for power dissipated in the undesired wire resistances.",False,True
+q07,3,The MuPix10 matrix has 256 columns and 250 rows (pixels).,"The MuPix10 matrix has 256 columns and 250 rows of pixels (per Table 3.3, ""columns × rows 256×250"").",False,True
+q08,3,MuPix10 uses a substrate resistivity of 200 Ωcm.,MuPix10 uses a 200 Ωcm substrate resistivity.,False,True
+q09,3,"Each MuPix10 LVDS link runs at 1.25 Gbit/s, since the table lists 3×1.25 Gbit/s maximum bandwidth for its 3+1 links.","Each MuPix10 LVDS link runs at 1.25 Gbit/s, from the maximum bandwidth of 3×1.25 Gbit/s over its 3+1 links.",False,True
+q10,3,NOT FOUND,NOT FOUND,True,False
+q11,3,NOT FOUND,NOT FOUND,True,False

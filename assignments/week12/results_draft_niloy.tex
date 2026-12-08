@@ -28,6 +28,17 @@ conditions is the generation step. Uncertainties are Wilson score intervals at
 95\% confidence, which are appropriate for a binomial proportion at this sample
 size and do not run outside $[0,1]$ as a normal approximation would.
 
+The client library used for the generation step exposes no \texttt{temperature}
+parameter, so deterministic sampling could not be requested. Rather than assume
+the pipeline is reproducible, its run-to-run variation was measured directly:
+the full question set was repeated three further times under identical
+conditions. Answer wording varied between runs --- only $11$ of the $33$ repeat
+answers reproduced the graded run verbatim --- but every repeat returned the
+same extracted value and the same correct/incorrect classification as the graded
+run, giving $7$ of $11$ in all four runs. The accuracy reported below is
+therefore stable under resampling even though the generation step is not
+deterministic.
+
 \subsection{Primary result}
 
 Both conditions answered $7$ of $11$ questions correctly, giving an accuracy of
@@ -83,7 +94,10 @@ the generation step still failed: once by resolving a genuine ambiguity in the
 documentation the wrong way --- the sensor thickness is quoted as 100~$\mu$m for
 the thoroughly characterised devices and 50~$\mu$m as the Mu3e requirement, and
 the model concluded with the requirement value --- and once by reporting the
-answer as absent when it was present in the retrieved text.
+answer as absent when it was present in the retrieved text. The repeated runs
+described above resolved the thickness ambiguity the same way every time, so
+this failure is a systematic consequence of the ambiguity in the source rather
+than an unlucky sample.
 
 \subsection{Unexpected result}
 
