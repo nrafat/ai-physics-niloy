@@ -31,8 +31,12 @@ OUT_ANSWERS = Path(__file__).resolve().parent / "pipeline_answers_niloy.csv"
 OUT_FIG = Path(__file__).resolve().parent / "results_fig1_niloy.pdf"
 OUT_METRICS = Path(__file__).resolve().parent / "metrics_niloy.json"
 
-DEFAULT_MODEL = os.environ.get("EVAL_MODEL", "claude-sonnet-4-5")
-TEMPERATURE_USED = None  # set on first API call
+#: Model used for the committed evaluation run. The previous fallback,
+#: 'claude-sonnet-4-5', was retired on 2026-11-30 and now returns 404, so a
+#: reader running with defaults got an error rather than the committed result.
+DEFAULT_MODEL = os.environ.get("EVAL_MODEL", "claude-sonnet-5-5")
+TEMPERATURE_USED = None   # set on first API call
+TEMPERATURE_ERROR = None  # verbatim SDK error when temperature=0 is rejected
 
 PROMPT = """You are answering a question about silicon pixel sensor documentation.
 
@@ -103,13 +107,28 @@ def call_llm(prompt, model):
     # Some SDK versions do not accept `temperature`. Prefer it (deterministic
     # sampling matters for reproducibility); fall back if it is rejected, and
     # record which path was taken.
-    global TEMPERATURE_USED
+    #
+    # The fallback is deliberately narrow. A bare `except TypeError` would also
+    # swallow a genuine programming error -- a malformed `messages` list, say --
+    # and silently rerun the same bad call without temperature, reporting the
+    # result as a legitimate non-deterministic sample. Only an error that names
+    # `temperature` is treated as the known SDK limitation; anything else is
+    # re-raised. On anthropic==1.5.0 the expected message is verbatim:
+    #
+    #     TypeError: Messages.create() got an unexpected keyword argument 'temperature'
+    #
+    # (confirmed against that version: `temperature` is absent from the
+    # signature of `Messages.create`.)
+    global TEMPERATURE_USED, TEMPERATURE_ERROR
     if TEMPERATURE_USED is not False:
         try:
             resp = client.messages.create(temperature=0, **kwargs)
             TEMPERATURE_USED = True
-        except TypeError:
+        except TypeError as exc:
+            if "temperature" not in str(exc):
+                raise
             TEMPERATURE_USED = False
+            TEMPERATURE_ERROR = f"{type(exc).__name__}: {exc}"
             resp = client.messages.create(**kwargs)
     else:
         resp = client.messages.create(**kwargs)
@@ -154,6 +173,8 @@ def mode_run(model):
         w.writerows(out)
     if TEMPERATURE_USED is False:
         print("\nNOTE: this SDK version rejected temperature=0; ran at the API default.")
+        print(f"      SDK reported verbatim: {TEMPERATURE_ERROR}")
+        print("      Answers below are therefore a single non-deterministic sample.")
     print(f"\nwrote {OUT_ANSWERS}")
     print("Now fill the 'correct' column with True/False, then run --score")
 

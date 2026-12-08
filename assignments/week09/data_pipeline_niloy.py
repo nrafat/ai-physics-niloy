@@ -106,6 +106,10 @@ DB_PATH = Path(__file__).resolve().parent / "cache_niloy.sqlite"
 #: Provenance record.
 PROVENANCE_PATH = Path(__file__).resolve().parent / "provenance_niloy.json"
 
+#: Repository root. Provenance paths are recorded relative to this so that the
+#: committed record is meaningful on a machine other than the author's.
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 #: Structured JSON log for this pipeline (Assignment 10 deliverable 1).
 LOG_PATH = Path(__file__).resolve().parents[1] / "week10" / "logs" / "pipeline_run.jsonl"
 
@@ -212,6 +216,34 @@ def sha256_of_file(path: Path) -> str:
         for block in iter(lambda: fh.read(65536), b""):
             h.update(block)
     return f"sha256:{h.hexdigest()}"
+
+
+def repo_relative(path) -> str:
+    """Return *path* expressed relative to the repository root.
+
+    Provenance is a record other people are meant to check. An absolute path
+    such as ``/home/<user>/Documents/.../MuPix.pdf`` identifies a file on one
+    machine only, so a reader cannot tell which file a recorded hash belongs
+    to. Recording ``assignments/week07/Documentation/MuPix.pdf`` instead names
+    the same file in any clone of this repository.
+
+    Parameters
+    ----------
+    path : Path or str
+        Absolute or relative path to express.
+
+    Returns
+    -------
+    str
+        The path relative to :data:`REPO_ROOT`, with forward slashes. Paths
+        that fall outside the repository are returned unchanged, since there is
+        no portable way to express them.
+    """
+    p = Path(path)
+    try:
+        return Path(p).resolve().relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        return str(p)
 
 
 def infer_sensor_generation(text: str) -> str | None:
@@ -606,6 +638,62 @@ def _preserved_substitutions(path: Path = PROVENANCE_PATH) -> list[dict]:
     return []
 
 
+def _preserved_pdf_versions(files: list[dict], path: Path = PROVENANCE_PATH) -> list[dict]:
+    """Carry forward hashes recorded by an earlier run when a source PDF is absent.
+
+    The source PDFs are not committed to the repository, so on any machine but
+    the author's :func:`sha256_of_file` returns the sentinel and every ``version``
+    in a regenerated provenance record becomes ``'UNKNOWN'``. Because the
+    documented reproduction path rewrites this file in place, a reader following
+    the README would overwrite the only copy of those hashes with sentinels.
+
+    Keeping the previously recorded hash when the file itself cannot be read
+    preserves the record. A hash that *can* be recomputed always wins, so a
+    genuinely changed PDF still updates its entry.
+
+    Parameters
+    ----------
+    files : list of dict
+        Entries of the form ``{"path": ..., "version": ...}`` for this run.
+    path : Path, optional
+        Existing provenance file to read prior hashes from.
+
+    Returns
+    -------
+    list of dict
+        The same entries, with sentinel versions replaced by prior hashes where
+        one is on record.
+    """
+    if not any(f["version"] == SENTINEL for f in files):
+        return files
+    if not path.exists():
+        return files
+    try:
+        prior = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        log.warning("could not read prior provenance at %s", path)
+        return files
+
+    prior_versions: dict[str, str] = {}
+    for dataset in prior.get("datasets", []):
+        for entry in dataset.get("files", []):
+            if entry.get("version") and entry["version"] != SENTINEL:
+                prior_versions[entry.get("path")] = entry["version"]
+
+    restored = []
+    for f in files:
+        if f["version"] == SENTINEL and f["path"] in prior_versions:
+            log.info(
+                "source file absent; keeping previously recorded hash for %s",
+                f["path"],
+            )
+            restored.append({**f, "version": prior_versions[f["path"]],
+                             "version_source": "previous run (file not present)"})
+        else:
+            restored.append(f)
+    return restored
+
+
 def write_provenance(
     pdf_records: list[dict],
     arxiv_records: list[dict],
@@ -635,6 +723,10 @@ def write_provenance(
     pdf_versions = sorted(
         {(r["source_url"], r["version"]) for r in pdf_records}
     )
+    pdf_files = _preserved_pdf_versions(
+        [{"path": repo_relative(url), "version": ver} for url, ver in pdf_versions],
+        path,
+    )
 
     doc = {
         "generated_at": None,  # filled in below; see BUG-001 note
@@ -645,21 +737,20 @@ def write_provenance(
         ],
         "sentinel_value": SENTINEL,
         "seed": SEED,
-        "log_file": str(LOG_PATH),
+        "log_file": repo_relative(LOG_PATH),
         "datasets": [
             {
                 "name": "mupix_pdf_corpus",
                 "source_type": "pdf",
-                "source_url": str(PDF_DIR),
-                "chunk_index": str(CHUNKS_PATH),
+                "source_url": repo_relative(PDF_DIR),
+                "chunk_index": repo_relative(CHUNKS_PATH),
                 "accessed_at": pdf_records[0]["retrieved_at"] if pdf_records else None,
                 "record_count": len(pdf_records),
-                "files": [
-                    {"path": url, "version": ver} for url, ver in pdf_versions
-                ],
+                "files": pdf_files,
                 "transformations": [
                     "loaded Week 7 chunk index (chunks.jsonl)",
                     "renamed 'source' -> 'source_url', resolved to absolute path",
+                    "recorded provenance paths relative to the repository root",
                     "added source_type='pdf'",
                     "computed sha256 of each source PDF as 'version'",
                     "inferred sensor_generation from text where absent",

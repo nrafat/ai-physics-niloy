@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-19T17:58:12+00:00",
+  "generated_at": "2026-12-08T01:29:48+00:00",
   "pipeline_module": "data_pipeline_niloy.py",
   "internal_schema": [
     "record_id",
@@ -14,32 +14,33 @@
   ],
   "sentinel_value": "UNKNOWN",
   "seed": 42,
-  "log_file": "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week10/logs/pipeline_run.jsonl",
+  "log_file": "assignments/week10/logs/pipeline_run.jsonl",
   "datasets": [
     {
       "name": "mupix_pdf_corpus",
       "source_type": "pdf",
-      "source_url": "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week07/Documentation",
-      "chunk_index": "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week07/index/chunks.jsonl",
-      "accessed_at": "2026-11-19T17:58:12+00:00",
+      "source_url": "assignments/week07/Documentation",
+      "chunk_index": "assignments/week07/index/chunks.jsonl",
+      "accessed_at": "2026-12-08T01:29:48+00:00",
       "record_count": 430,
       "files": [
         {
-          "path": "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week07/Documentation/DissertationAugustin.pdf",
+          "path": "assignments/week07/Documentation/DissertationAugustin.pdf",
           "version": "sha256:ad19b58a32a2fbf194a87aae8939943dfe21e20c4353deee17c729374d632f5d"
         },
         {
-          "path": "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week07/Documentation/Mu3e-Note-0052-MuPix10_Documentation-1-1.pdf",
+          "path": "assignments/week07/Documentation/Mu3e-Note-0052-MuPix10_Documentation-1-1.pdf",
           "version": "sha256:bffbca8eb8842ce35ef67c85a16c14ffd63e9a700bd50096b18eb870169f0946"
         },
         {
-          "path": "/home/nrafat/Documents/PHYS 7440 AI In PhysRes/phys7440/assignments/week07/Documentation/MuPix11_extract_Heiko_14Nov24.pdf",
+          "path": "assignments/week07/Documentation/MuPix11_extract_Heiko_14Nov24.pdf",
           "version": "sha256:a530d3280a83326e1a9cfd00a61ffdac65461633e84d1540b60f76f3741ee57f"
         }
       ],
       "transformations": [
         "loaded Week 7 chunk index (chunks.jsonl)",
         "renamed 'source' -> 'source_url', resolved to absolute path",
+        "recorded provenance paths relative to the repository root",
         "added source_type='pdf'",
         "computed sha256 of each source PDF as 'version'",
         "inferred sensor_generation from text where absent",
