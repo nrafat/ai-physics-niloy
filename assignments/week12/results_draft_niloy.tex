@@ -102,9 +102,17 @@ than an unlucky sample.
 \subsection{Unexpected result}
 
 The null difference was not anticipated. Work on language-model extraction from
-accelerator technical documentation reports gains over keyword retrieval on
-comparable tasks~\cite{dai2025}, and the project was designed on that
-expectation. Two features of this question set explain the discrepancy. Most
+accelerator technical documentation~\cite{dai2025} shows that a
+retrieval-augmented pipeline answers questions of this kind usefully, and the
+project was designed on the expectation that the generation step would add
+accuracy. That expectation did not rest on a published comparison. Dai et al.
+evaluate configurations of their own pipeline against one another --- chunking
+scheme, retrieval depth, and three prompt variants --- with retrieval performed
+throughout by a single embedding model; they report neither a lexical retrieval
+baseline nor a condition without retrieval. No prior comparison of the kind made
+here was available to set an expectation against.
+
+Two features of this question set explain the discrepancy. Most
 questions ask for a single tabulated value, which a lexical ranker already
 surfaces in its top passage, so the generation step has little to add. And the
 grading treats a retrieved passage containing the value as a baseline success,
@@ -128,7 +136,7 @@ worthless.
 
 \begin{thebibliography}{9}
 \bibitem{dai2025}
-S.~Dai, R.~Ischebeck, M.~Sapinski, and A.~Grycner,
+Q.~Dai, R.~Ischebeck, M.~Sapinski, and A.~Grycner,
 \textit{Application of large language models for the extraction of information
 from particle accelerator technical documentation},
 arXiv:2509.02227 (2025).
