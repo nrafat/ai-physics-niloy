@@ -1,0 +1,129 @@
+{
+  "created_at": "2026-11-05T20:10:19Z",
+  "mode": "offline",
+  "endpoints": {
+    "SIMBAD": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+    "Materials Project": "https://api.materialsproject.org/materials/summary/"
+  },
+  "constants": {
+    "L_sun_W": 3.828e+26,
+    "parsec_m": 3.0857e+16,
+    "M_V_sun": 4.83
+  },
+  "stars": [
+    {
+      "name": "Sirius",
+      "simbad_id": "* alf CMa",
+      "distance_m": 8.137179926689698e+16,
+      "L_SI": 8.73398348227623e+27,
+      "source": "SIMBAD",
+      "retrieved_at": "2026-11-05T20:10:17Z"
+    },
+    {
+      "name": "Vega",
+      "simbad_id": "* alf Lyr",
+      "distance_m": 2.369423327958228e+17,
+      "L_SI": 1.8773698890873197e+28,
+      "source": "SIMBAD",
+      "retrieved_at": "2026-11-05T20:10:17Z"
+    },
+    {
+      "name": "Arcturus",
+      "simbad_id": "* alf Boo",
+      "distance_m": 3.473713835415963e+17,
+      "L_SI": 4.343627808595237e+28,
+      "source": "SIMBAD",
+      "retrieved_at": "2026-11-05T20:10:17Z"
+    },
+    {
+      "name": "Altair",
+      "simbad_id": "* alf Aql",
+      "distance_m": 1.582816106694024e+17,
+      "L_SI": 4.276864095630587e+27,
+      "source": "SIMBAD",
+      "retrieved_at": "2026-11-05T20:10:17Z"
+    },
+    {
+      "name": "Proxima Centauri",
+      "simbad_id": "NAME Proxima Centauri",
+      "distance_m": 4.017472365799992e+16,
+      "L_SI": 1.9596130563896436e+22,
+      "source": "SIMBAD",
+      "retrieved_at": "2026-11-05T20:10:17Z"
+    },
+    {
+      "name": "Betelgeuse",
+      "simbad_id": "* alf Ori",
+      "distance_m": 4.710992366412214e+18,
+      "L_SI": 5.181903595994599e+30,
+      "source": "SIMBAD",
+      "retrieved_at": "2026-11-05T20:10:18Z"
+    },
+    {
+      "name": "Rigel",
+      "simbad_id": "* bet Ori",
+      "distance_m": 8.163227513227514e+18,
+      "L_SI": 2.0323023971975295e+31,
+      "source": "SIMBAD",
+      "retrieved_at": "2026-11-05T20:10:18Z"
+    },
+    {
+      "name": "Polaris",
+      "simbad_id": "* alf UMi",
+      "distance_m": 4.092440318302387e+18,
+      "L_SI": 9.294568604753165e+29,
+      "source": "SIMBAD",
+      "retrieved_at": "2026-11-05T20:10:18Z"
+    }
+  ],
+  "materials": [
+    {
+      "material_id": "mp-149",
+      "formula": "Si",
+      "is_metal": false,
+      "band_gap_eV": 0.61,
+      "source": "Materials Project",
+      "retrieved_at": "2026-11-05T20:10:18Z"
+    },
+    {
+      "material_id": "mp-66",
+      "formula": "C",
+      "is_metal": false,
+      "band_gap_eV": 4.34,
+      "source": "Materials Project",
+      "retrieved_at": "2026-11-05T20:10:19Z"
+    },
+    {
+      "material_id": "mp-1143",
+      "formula": "Al2O3",
+      "is_metal": false,
+      "band_gap_eV": 5.85,
+      "source": "Materials Project",
+      "retrieved_at": "2026-11-05T20:10:19Z"
+    },
+    {
+      "material_id": "mp-30",
+      "formula": "Cu",
+      "is_metal": true,
+      "band_gap_eV": 0.0,
+      "source": "Materials Project",
+      "retrieved_at": "2026-11-05T20:10:19Z"
+    },
+    {
+      "material_id": "mp-22862",
+      "formula": "NaCl",
+      "is_metal": false,
+      "band_gap_eV": 5.0,
+      "source": "Materials Project",
+      "retrieved_at": "2026-11-05T20:10:19Z"
+    },
+    {
+      "material_id": "mp-13",
+      "formula": "Fe",
+      "is_metal": true,
+      "band_gap_eV": 0.0,
+      "source": "Materials Project",
+      "retrieved_at": "2026-11-05T20:10:19Z"
+    }
+  ]
+}

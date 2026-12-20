@@ -1,0 +1,81 @@
+{
+  "claim": "The MuPix documentation assistant returns the correct specification value, in the correct unit, for a named sensor generation on the first query.",
+  "items": [
+    {
+      "id": "mupix10-pixel-pitch",
+      "question": "What is the pixel pitch of MuPix10?",
+      "kind": "exact",
+      "value": "80x80 um2",
+      "regime": "typical",
+      "source": "H. Augustin, doctoral dissertation, Heidelberg 2021, Table 3.3, printed p. 28 (PDF p. 40)"
+    },
+    {
+      "id": "mupix10-active-area",
+      "question": "What is the MuPix10 sensor's active area?",
+      "kind": "numeric",
+      "value": 400,
+      "unit": "mm**2",
+      "sigma": 0,
+      "tolerance": {"rel": 0.01},
+      "regime": "typical",
+      "source": "H. Augustin, doctoral dissertation, Heidelberg 2021, Table 3.3, printed p. 28 (PDF p. 40); 20.48 x 20 mm2"
+    },
+    {
+      "id": "mupix10-time-resolution",
+      "question": "What time resolution does MuPix10 achieve?",
+      "kind": "numeric",
+      "value": 7,
+      "unit": "ns",
+      "sigma": 1,
+      "tolerance": {"abs": 1},
+      "regime": "typical",
+      "source": "H. Augustin, doctoral dissertation, Heidelberg 2021, printed p. 39 (PDF p. 51); 7 ns with delay and time-walk compensation, intrinsic pixel resolution 6 +/- 1 ns"
+    },
+    {
+      "id": "mupix10-power-density",
+      "question": "What is the power consumption per unit area of MuPix10?",
+      "kind": "numeric",
+      "value": 280,
+      "unit": "mW/cm**2",
+      "sigma": 0,
+      "tolerance": {"rel": 0.02},
+      "regime": "typical",
+      "source": "H. Augustin, doctoral dissertation, Heidelberg 2021, printed p. 41 (PDF p. 53); measured 280, specification <= 350"
+    },
+    {
+      "id": "mupix10-matrix-size",
+      "question": "How many pixel columns and rows does the MuPix10 matrix have?",
+      "kind": "exact",
+      "value": "256 columns x 250 rows",
+      "regime": "typical",
+      "source": "H. Augustin, doctoral dissertation, Heidelberg 2021, Table 3.3, printed p. 28 (PDF p. 40)"
+    },
+    {
+      "id": "mupix10-lvds-rate",
+      "question": "What data rate does a single MuPix10 LVDS link run at?",
+      "kind": "numeric",
+      "value": 1.25,
+      "unit": "Gbit/s",
+      "sigma": 0,
+      "tolerance": {"rel": 0.01},
+      "regime": "typical",
+      "source": "H. Augustin, doctoral dissertation, Heidelberg 2021, printed p. 41 (PDF p. 53); maximum bandwidth 3 x 1.25 Gbit/s"
+    },
+    {
+      "id": "mupix10-threshold-dac-address",
+      "question": "What is the address of the threshold DAC in the MuPix10 configuration registers?",
+      "kind": "exact",
+      "value": "ThPix at address 7",
+      "regime": "edge",
+      "source": "Mu3e Note 0052, MuPix10 Documentation, Table 3 (List of VDACs), p. 16"
+    },
+    {
+      "id": "mupix11-vs-mupix10-pitch",
+      "question": "How does the pixel pitch of MuPix11 compare to MuPix10?",
+      "kind": "exact",
+      "value": "the same, 80x80 um2 for both",
+      "regime": "edge",
+      "source": "H. Augustin dissertation Table 3.3 (printed p. 28) and MuPix11 extract, Nov 2024, Table 5.2"
+    }
+  ]
+}
