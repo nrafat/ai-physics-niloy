@@ -5,7 +5,7 @@ Homework 12 evaluation runner — MuPix documentation assistant.
 Two modes:
 
   python run_eval_niloy.py --run     generate LLM answers for each test question
-  python run_eval_niloy.py --score   score them, print metrics, write the figure
+  python run_eval_niloy.py --score   score them, print metrics, write the figures
 
 Mode --run feeds the chunks that the retrieval layer ACTUALLY returned (recorded
 in answer_key.csv as retrieved_chunk_ids) to the LLM, so the only difference
@@ -29,6 +29,7 @@ ANSWER_KEY = REPO / "assignments" / "week08" / "answer_key.csv"
 BASELINE = REPO / "assignments" / "week08" / "baseline_results.csv"
 OUT_ANSWERS = Path(__file__).resolve().parent / "pipeline_answers_niloy.csv"
 OUT_FIG = Path(__file__).resolve().parent / "results_fig1_niloy.pdf"
+OUT_FIG2 = Path(__file__).resolve().parent / "results_fig2_niloy.pdf"
 OUT_METRICS = Path(__file__).resolve().parent / "metrics_niloy.json"
 
 #: Model used for the committed evaluation run. The previous fallback,
@@ -37,6 +38,21 @@ OUT_METRICS = Path(__file__).resolve().parent / "metrics_niloy.json"
 DEFAULT_MODEL = os.environ.get("EVAL_MODEL", "claude-sonnet-5-5")
 TEMPERATURE_USED = None   # set on first API call
 TEMPERATURE_ERROR = None  # verbatim SDK error when temperature=0 is rejected
+
+#: Short labels for the per-question figure, in answer-key order.
+QUESTION_LABELS = {
+    "q01": "pitch",
+    "q02": "area",
+    "q03": "thickness",
+    "q04": "bias V",
+    "q05": "time res.",
+    "q06": "power",
+    "q07": "matrix",
+    "q08": "resistivity",
+    "q09": "link rate",
+    "q10": "DAC addr.",
+    "q11": "pitch 10/11",
+}
 
 PROMPT = """You are answering a question about silicon pixel sensor documentation.
 
@@ -194,6 +210,18 @@ def read_bool(v):
     return str(v).strip().lower() in {"true", "1", "yes", "y"}
 
 
+def gold_rank(row):
+    """1-based rank of the gold chunk among the retrieved ids, or None.
+
+    One answer key entry (q11) records its gold chunk as '71;MuPix11 Table 5.2',
+    because part of that answer lives in a table the extractor never recovered.
+    Only the leading id is a chunk id, so split on ';' before matching.
+    """
+    gold = str(row.get("gold_chunk_id", "")).split(";")[0].strip()
+    ids = [c for c in str(row.get("retrieved_chunk_ids", "")).split("|") if c]
+    return ids.index(gold) + 1 if gold in ids else None
+
+
 def mode_score():
     if not OUT_ANSWERS.exists():
         sys.exit(f"run --run first (missing {OUT_ANSWERS})")
@@ -244,10 +272,11 @@ def mode_score():
         print(f"\nNOTE: answer key has {len(pipe)} questions, baseline file has {len(base)}. "
               f"Scored on the {n_p} they share.")
     make_figure(metrics)
-    print(f"\nwrote {OUT_METRICS}\nwrote {OUT_FIG}")
+    make_figure2(shared, base_by_qid)
+    print(f"\nwrote {OUT_METRICS}\nwrote {OUT_FIG}\nwrote {OUT_FIG2}")
 
 
-def make_figure(m):
+def _style():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -258,6 +287,11 @@ def make_figure(m):
         "legend.fontsize": 9, "figure.dpi": 300, "savefig.bbox": "tight",
         "axes.spines.top": False, "axes.spines.right": False,
     })
+    return plt
+
+
+def make_figure(m):
+    plt = _style()
 
     labels = ["BM25 baseline\n(retrieval only)", "Full pipeline\n(retrieval + LLM)"]
     vals = [m["baseline_accuracy"], m["pipeline_accuracy"]]
@@ -275,6 +309,65 @@ def make_figure(m):
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_title(f"MuPix documentation QA, $n={m['n_questions_scored']}$", pad=8)
     fig.savefig(OUT_FIG)
+    plt.close(fig)
+
+
+def make_figure2(shared, base_by_qid):
+    """Per-question retrieval rank (left) and per-condition outcome (right).
+
+    Left panel: where the answer-bearing passage ranked among the five returned,
+    or 'none' when it was never retrieved. Everything beyond the dashed line is
+    unanswerable by any generation step, which is what sets the ceiling.
+    Right panel: filled marker = scored correct, open = incorrect.
+    """
+    plt = _style()
+    grey, blue, meta = "#b0b0b0", "#3b6ea5", "#6b6b6b"
+
+    n = len(shared)
+    fig, (axr, axo) = plt.subplots(
+        1, 2, figsize=(2.9, 3.1), sharey=True,
+        gridspec_kw=dict(width_ratios=[2.4, 1.0], wspace=0.06))
+
+    ys = list(range(n))[::-1]  # first question at the top
+
+    for y, row in zip(ys, shared):
+        rank = gold_rank(row)
+        if rank is None:
+            axr.plot(6, y, marker="x", color=meta, ms=5.5, mew=1.4, ls="none")
+        else:
+            axr.plot(rank, y, marker="o", color=blue, ms=5.5, ls="none")
+
+    axr.axvline(5.5, color=meta, lw=0.8, ls="--")
+    axr.set_xlim(0.4, 6.6)
+    axr.set_xticks([1, 2, 3, 4, 5, 6])
+    axr.set_xticklabels(["1", "2", "3", "4", "5", "none"])
+    axr.set_xlabel("Rank of answer passage")
+    axr.set_yticks(ys)
+    axr.set_yticklabels([QUESTION_LABELS.get(r["qid"], r["qid"]) for r in shared])
+    axr.set_ylim(-0.7, n - 0.3)
+
+    for y, row in zip(ys, shared):
+        outcomes = (
+            (0, read_bool(base_by_qid[row["qid"]]["baseline_correct"]), grey),
+            (1, read_bool(row["correct"]), blue),
+        )
+        for x, ok, colour in outcomes:
+            axo.plot(x, y, marker="o", ms=5.5, ls="none",
+                     mfc=colour if ok else "white",
+                     mec=colour if ok else meta, mew=1.0)
+
+    axo.set_xlim(-0.6, 1.6)
+    axo.set_xticks([0, 1])
+    axo.set_xticklabels(["BM25", "+LLM"])
+    axo.set_xlabel("Correct")
+    axo.spines["left"].set_visible(False)
+    axo.tick_params(axis="y", length=0)
+
+    fig.suptitle("Retrieval sets the ceiling; generation\n"
+                 "only moves which questions sit under it",
+                 x=0.015, ha="left", fontsize=9)
+    fig.subplots_adjust(top=0.80)
+    fig.savefig(OUT_FIG2)
     plt.close(fig)
 
 

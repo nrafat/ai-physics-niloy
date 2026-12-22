@@ -1,0 +1,356 @@
+% paper_final_niloy.tex — PHYS 7440 final paper.
+% Lives in assignments/week13/. Figures are read from assignments/week12/.
+% Build from inside this folder: pdflatex paper_final_niloy.tex (run twice).
+
+\documentclass[aps,prd,reprint,nofootinbib]{revtex4-2}
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\begin{document}
+
+\title{A retrieval-augmented assistant for MuPix sensor documentation,
+compared against keyword search}
+
+\author{N.~R. Niloy}
+\affiliation{PHYS 7440 --- Generative AI in Physics Research}
+
+\date{December 19, 2026}
+
+\begin{abstract}
+Technical documentation for the MuPix family of high-voltage monolithic active
+pixel sensors is spread across several hundred unindexed pages, and retrieving a
+single design parameter from it is slow. I built a retrieval-augmented question
+answering assistant over a 205-page subset of that documentation and then asked
+whether the language model in it does any measurable work. On a fixed set of
+$n=11$ hand-graded questions, a BM25 retrieval-only baseline and the full
+retrieval-plus-generation pipeline each answered $7$ of $11$ correctly, an
+accuracy of $0.64$ with a 95\% Wilson interval of $[0.35, 0.85]$ and a
+difference of $0.00$. The null difference is not an absence of effect: the two
+conditions disagree on two questions and the disagreements cancel. Retrieval
+located the answer-bearing passage for $9$ of $11$ questions, placing a ceiling
+of $0.82$ on what any generation stage could reach on this set. With $n=11$ the
+measurement resolves only large differences, so the result should be read as the
+absence of a large effect rather than as evidence that generation is useless.
+The comparison itself appears to be new: the closest published work on
+accelerator technical documentation evaluates pipeline configurations against
+each other and reports no lexical retrieval baseline.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+MuPix sensors are high-voltage monolithic active pixel sensors developed for the
+Mu3e experiment at the Paul Scherrer Institute, and used as tracking sensors for
+Mu3e and MOLLER. Each sensor is roughly $2 \times 2$~cm$^2$ and records where and
+when a charged particle crossed it. Working with these devices means repeatedly
+looking up specific numbers: pixel addressing schemes, timing and clock
+frequencies, configuration register names and addresses, etc.
+
+Those numbers are distributed across documents that are not indexed and not
+searchable as a collection, and the task is harder than page count alone
+suggests. Successive sensor generations share an architecture but differ in
+parameters, so a value that is correct for one generation can be wrong for
+another, and a reader who retrieves the right number attached to the wrong
+generation has been misled rather than helped.
+
+The obvious response is a retrieval-augmented assistant: index the documents,
+retrieve the passages most likely to contain the answer, and have a language
+model compose an answer from them. I built one. The question this paper
+addresses is not whether that system works, but whether the language model is
+the component doing the work. Retrieval alone already returns ranked passages,
+and for a reader looking up a tabulated value, a ranked passage containing the
+value may be all that is needed.
+
+Prior work on language-model extraction from accelerator technical
+documentation~\cite{dai2025} demonstrates that pipelines of this kind answer
+such questions usefully. It does not answer the question posed here: those
+authors compare configurations of their own pipeline against one another ---
+chunking scheme, retrieval depth, and three prompt variants --- with retrieval
+performed throughout by a single embedding model, and report neither a lexical
+retrieval baseline nor a condition without retrieval. The same gap appears in
+the wider documentation-QA literature. Pu \textit{et al.}~\cite{pu2024} build a
+retrieval-augmented flow over the documentation of an electronic design
+automation platform, combining lexical and semantic retrieval with reranking and
+a fine-tuned generator, and release ORD-QA, a benchmark of 90 expert-written
+question--answer pairs; their accuracies carry no uncertainty and no
+retrieval-only condition. Huwiler \textit{et al.}~\cite{huwiler2025} treat the
+problem that most closely resembles the one here --- documents that exist in
+several revisions --- by routing queries to the correct version through a
+hierarchical graph, and report large gains over naive retrieval-augmented
+generation on 100 curated questions, but again without a lexical floor. I
+therefore implemented the baseline as a second system and measured both on
+identical inputs.
+
+\section{Methods}
+
+\subsection{Corpus and ingestion}
+
+The corpus is three documents totalling 205 pages: a 151-page doctoral
+dissertation, a 37-page MuPix10 documentation note, and a 17-page MuPix11
+specification extract. Text and tables were extracted and split into 430
+passages, each tagged with the sensor generation it describes so that
+generation-specific values remain distinguishable after chunking.
+
+Extraction, rather than the language model, was the dominant source of
+engineering difficulty. Table detection located grid structure correctly but
+misread cell contents, in one case dropping decimal points so that
+$20.66 \times 23.18$~mm became $2066 \times 2318$. Rotated tables were scrambled
+unless the page was rotated before extraction, and pages dense with plots
+returned no text at all. Ranking was moved from TF-IDF to BM25 after TF-IDF
+handled dense tabular pages poorly.
+
+\subsection{Baseline vs. full pipeline}
+
+Both systems start from the same question and search the same index. BM25 ranks
+all 430 passages by how well their words match the question, and returns the top
+five.
+
+The keyword baseline stops there. It hands back those five passages and nothing
+more.
+
+The full pipeline goes one step further: the same five passages are passed to
+\texttt{claude-sonnet-5-5}, which is told to answer from those passages alone,
+and to reply \texttt{NOT FOUND} if the answer is not in them.
+
+Nothing else differs between them. Both retrieve the same way, so whatever
+separates their scores comes from the language model and nothing else.
+
+\subsection{Evaluation protocol}
+
+Eleven questions were written across the three documents, chosen so that each
+has an answer verifiable against the source. A small, expert-authored question
+set is the accepted basis for documentation question answering where no public
+benchmark covers the corpus~\cite{pu2024}; the set here is smaller still, and
+the consequences are quantified below rather than assumed away. The answer key
+was drafted by the pipeline and then corrected by hand, and was frozen before
+any scoring run. Grading is by hand: a condition scores correct when the key's
+value appears in what that condition returns. Applied to the baseline this is a
+lenient rule, since a retrieved passage containing the value counts as a success
+even though no answer has been composed; the leniency therefore works against
+the hypothesis that generation helps.
+
+Uncertainties are Wilson score intervals at 95\% confidence, which suit a
+binomial proportion at this sample size and do not extend outside $[0,1]$ as a
+normal approximation would. Comparable documentation-QA evaluations report bare
+accuracies without intervals~\cite{pu2024, huwiler2025}, which at these sample
+sizes understates how little such numbers separate.
+
+The evaluation requests a temperature of zero --- the setting that makes the
+model take its most likely word at every step, so that the same question returns
+the same answer. The pinned client library does not accept that parameter, so
+the committed run used the API default instead. Rather than assume the result
+was stable anyway, the full question set was run three more times. Wording
+varied between runs --- only $11$ of the $33$ repeat answers matched the graded
+run verbatim --- but every repeat returned the same extracted value and the same
+correct/incorrect mark, giving $7$ of $11$ in all four runs. The reported
+accuracy is therefore stable under resampling even though the generation step is
+not deterministic.
+
+\section{Results}
+
+\subsection{Primary result}
+
+Both conditions answered $7$ of $11$ questions correctly, an accuracy of
+$0.64^{+0.21}_{-0.28}$ (95\% Wilson interval $[0.35, 0.85]$) for each. The
+difference between the full pipeline and the retrieval-only baseline is $0.00$.
+Figure~\ref{fig:accuracy} shows the comparison.
+
+\begin{figure}[tb]
+\includegraphics[width=\columnwidth]{../week12/results_fig1_niloy.pdf}
+\caption{Fraction of documentation questions answered correctly by the
+retrieval-only BM25 baseline and by the full retrieval-plus-generation pipeline,
+on the same $n=11$ question set. Error bars are 95\% Wilson score intervals. The
+two conditions are indistinguishable at this sample size. Generated by
+\texttt{run\_eval\_niloy.py -{}-score} (\texttt{make paper}).}
+\label{fig:accuracy}
+\end{figure}
+
+\subsection{From retrieved text to detector design}
+
+Each correct answer is a sensor design or performance parameter, and the units
+carry the physics. The pixel pitch ($80 \times 80~\mu$m$^2$) sets the spatial
+granularity and therefore the single-hit position resolution. The active area
+($20.48 \times 20$~mm$^2$) sets how much silicon is instrumented per sensor and
+hence how many sensors a layer requires. The per-pixel time resolution
+($6 \pm 1$~ns intrinsic) governs how finely hits can be separated in time, which
+is what suppresses accidental coincidences. The power density ($280$~mW/cm$^2$)
+determines the cooling load, a hard constraint for a thinned, low-material
+tracker. The matrix dimensions ($256$ columns $\times$ $250$ rows) fix the
+channel count; the substrate resistivity ($200~\Omega$\,cm) determines the
+achievable depletion depth and therefore the collected charge; and the link
+bandwidth ($1.25$~Gbit/s per LVDS link) bounds the hit rate the sensor can read
+out. None of these quantities is computed by the model. Each is transcribed from
+the documentation, so an error is a transcription or interpretation error rather
+than a physical miscalculation --- a distinction that matters when judging what
+kind of mistake the system is capable of making.
+
+\subsection{Error structure}
+
+The two conditions agree on $9$ of $11$ questions. The two disagreements run in
+opposite directions and cancel: on the thickness question the value appeared
+among the five passages the baseline returned while the model resolved a
+genuine ambiguity the wrong way, and on the substrate resistivity question the
+answer passage was ranked first yet the baseline's ranking alone did not
+resolve it, while the model did (Fig.~\ref{fig:perquestion}). The null
+difference is therefore not a case of the model changing nothing; it is two
+changes of opposite sign.
+
+There were four failures, of two kinds. In two cases the gold passage was never
+retrieved, so neither condition could succeed: a question about threshold
+register names and addresses, and a question comparing pixel pitch across the
+MuPix10 and MuPix11 generations. Retrieval located the gold passage for $9$ of
+$11$ questions, placing a ceiling of $0.82$ on what any generation stage could
+achieve here. In the remaining two failures the correct passage was retrieved
+and the generation step still failed: once by resolving a genuine ambiguity in
+the documentation the wrong way --- the sensor thickness is quoted as
+100~$\mu$m for the thoroughly characterised devices and 50~$\mu$m as the Mu3e
+requirement, and the model concluded with the requirement value --- and once by
+reporting the answer as absent when it was present in the retrieved text. The
+repeated runs resolved the thickness ambiguity the same way every time, so this
+failure is a systematic consequence of ambiguity in the source rather than an
+unlucky sample.
+
+\begin{figure}[tb]
+\includegraphics[width=\columnwidth]{../week12/results_fig2_niloy.pdf}
+\caption{Per-question outcomes. Left: the rank at which the answer-bearing
+passage appeared among the five returned by BM25, or \textit{none} when it was
+never retrieved; the two questions beyond the dashed line are unanswerable by
+any generation step. Right: filled markers mark questions scored correct for
+the retrieval-only baseline and for the full pipeline. The conditions differ on
+two questions only, in opposite directions. Generated by
+\texttt{run\_eval\_niloy.py -{}-score} (\texttt{make paper}).}
+\label{fig:perquestion}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Interpreting the zero difference}
+
+The null difference was not anticipated; the project was designed on the
+expectation that generation would add accuracy. That expectation did not rest on
+a published comparison, as noted above, and two features of this question set
+explain the discrepancy. Most questions ask for a single tabulated value, which
+a lexical ranker already surfaces in its top passage, so the generation step has
+little to add. And the grading rule treats a retrieved passage containing the
+value as a baseline success, which is generous to the baseline in a way that a
+reader-facing metric would not be.
+
+The ceiling is the sharper point. Because the baseline is graded on the same
+five passages the model receives, both conditions inherit the same retrieval
+limit of $0.82$. Within that limit the model changes which questions are
+answered correctly without changing how many. Retrieval quality, not generation
+quality, is what bounds this system.
+
+\subsection{Abstention behaviour}
+
+On all three questions it could not answer, the model declined explicitly rather
+than confabulating a value. One of those three abstentions was false --- the
+answer was present in the retrieved text. A single accuracy figure cannot
+separate these two failure modes, since a system that always answers and one
+that always abstains are wrong in different ways; Thakur \textit{et
+al.}~\cite{thakur2024} make the distinction explicit by scoring answering from
+irrelevant passages and declining on relevant ones as separate quantities. For a
+tool intended to onboard new group members to a sensor whose generations differ
+in their parameters, a false abstention is a far cheaper error than a confident
+wrong number, so this behaviour is desirable even though it costs accuracy.
+
+\subsection{Limitations}
+
+With $n=11$ the confidence interval spans roughly $0.35$ to $0.85$. This
+evaluation can detect only large differences; a true improvement of ten or
+twenty percentage points would be invisible. The null result should be read as
+the absence of a large effect, not as evidence that the generation step is
+worthless. The question set was held at eleven because grading is by hand
+against the source documents, which is the binding cost in this design.
+
+Both conditions retrieve the same passages, so the comparison isolates the
+generation step and says nothing about what retrieval itself contributes. A
+third condition with no retrieval at all would be needed to settle that, and was
+not run. One question's gold passage is only partly in the index, since part of
+its answer lives in a table that extraction did not recover; it is scored as a
+retrieval miss, which is the conservative treatment.
+
+Finally, the result is specific to this corpus and this question style. Lookup
+questions over well-structured technical tables are close to the best case for
+lexical retrieval, and a question set demanding synthesis across several
+passages would plausibly separate the conditions.
+
+\section{Conclusion}
+
+Adding a language model to BM25 retrieval over MuPix sensor documentation
+produced no measurable accuracy gain on an eleven-question evaluation: both
+conditions scored $7/11 = 0.64$, 95\% Wilson interval $[0.35, 0.85]$, difference
+$0.00$. The null is not inaction on the model's part --- it changes two answers,
+one in each direction --- but it is bounded by retrieval, which supplies the
+answer-bearing passage for only $9$ of $11$ questions and so caps any
+generation stage at $0.82$. The practical conclusion for this project is that
+further effort belongs in extraction and ranking rather than in prompting or
+model choice. The open question is what the generation step is worth on
+questions that require combining several passages, which this question set does
+not test.
+
+\section*{AI tools and ethics}
+
+A language model is both the subject of this work and a tool used to produce it.
+The system under evaluation uses \texttt{claude-sonnet-5-5} through the
+Anthropic API, and the committed run used the API default sampling setting, as
+recorded in \texttt{metrics\_niloy.json} and addressed by the repeat runs
+described in the Methods. Claude was also used to draft and revise code and
+prose, and to draft the initial answer key. Every answer-key entry was corrected
+by hand against the source documents before being frozen, and all grading was
+done by hand, so no accuracy figure here comes from a model judging its own
+output.
+
+The three source documents are not redistributed: two are collaboration internal
+notes and the third is a dissertation. They are identified in the data
+availability statement, and the derived index is committed so the result
+reproduces without them. The foreseeable harm is a confident wrong number
+attached to the wrong sensor generation, which a reader could carry into
+hardware work. Tagging each passage by generation, and the model's willingness
+to say it cannot find an answer, both reduce that risk without removing it. The
+assistant is not a substitute for the documentation.
+
+\section*{Data availability}
+
+Code, the derived chunk index, the frozen answer key, all evaluation outputs and
+this paper's source are available in the project repository at tag
+\texttt{v1.0-final}. A single command, \texttt{make reproduce}, regenerates the
+main result from the committed inputs without network access. The three source
+documents are not redistributable and are identified below.
+
+\begin{itemize}
+\item H.~Augustin, doctoral dissertation (2021), 151~pp.
+\item MuPix10 documentation, Mu3e Internal Note 0052, 37~pp.
+\item MuPix11 specification, Mu3e specification book, Sec.~5.2, 17~pp.
+\end{itemize}
+
+\begin{thebibliography}{9}
+
+\bibitem{dai2025}
+Q.~Dai, R.~Ischebeck, M.~Sapinski, and A.~Grycner,
+\textit{Application of large language models for the extraction of information
+from particle accelerator technical documentation},
+arXiv:2509.02227 (2025).
+
+\bibitem{pu2024}
+Y.~Pu, Z.~He, T.~Qiu, H.~Wu, and B.~Yu,
+\textit{Customized retrieval augmented generation and benchmarking for EDA tool
+documentation QA},
+arXiv:2407.15353 (2024).
+
+\bibitem{huwiler2025}
+D.~Huwiler, K.~Stockinger, and J.~F\"urst,
+\textit{VersionRAG: version-aware retrieval-augmented generation for evolving
+documents},
+arXiv:2510.08109 (2025).
+
+\bibitem{thakur2024}
+N.~Thakur \textit{et al.},
+\textit{``Knowing when you don't know'': a multilingual relevance assessment
+dataset for robust retrieval-augmented generation},
+arXiv:2312.11361 (2024).
+
+\end{thebibliography}
+
+\end{document}
